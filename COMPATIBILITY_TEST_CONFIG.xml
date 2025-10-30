@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Configuration>
+	<!--
+	兼容性测试配置：
+	验证修改后的代码不影响PPMDAQ、AxisCylinder、Robotic客户端
+	-->
+	
+	<Device name="COMPAT_TEST" isEnable="False">
+		<!-- 传统PPMDAQ配置 - 无嵌套结构 -->
+		<CollectionGroup name="PPMDAQ" StartAddress="D23000" length="300">
+			<Type name="S_Maglev" address="D23000" DataType="Float"/>
+			<Type name="S_Maglev_Hour" address="D23100" DataType="Short"/>
+			<Type name="S_Maglev_Min" address="D23101" DataType="Short"/>
+			<Type name="S_Maglev_Sec" address="D23102" DataType="Short"/>
+			<Type name="S_Maglev_MSec" address="D23103" DataType="Short"/>
+			
+			<Type name="S_Loading_Rotor" address="D23002" DataType="Float"/>
+			<Type name="S_Loading_Rotor_Hour" address="D23104" DataType="Short"/>
+			<Type name="S_Loading_Rotor_Min" address="D23105" DataType="Short"/>
+		</CollectionGroup>
+		
+		<!-- 传统Axis配置 - 无嵌套结构 -->
+		<CollectionGroup name="Axis" StartAddress="D20098" length="10">
+			<Type name="Equipment_Status" address="D20098" DataType="Float"/>
+			<Type name="Axis1_Torque" address="D20100" DataType="Float"/>
+			<Type name="Axis2_Torque" address="D20102" DataType="Float"/>
+		</CollectionGroup>
+		
+		<!-- 传统Cylinder配置 - 无嵌套结构 -->
+		<CollectionGroup name="Cylinder" StartAddress="D21000" length="20">
+			<Type name="Cylinder1_Pressure" address="D21000" DataType="Float"/>
+			<Type name="Cylinder2_Pressure" address="D21002" DataType="Float"/>
+		</CollectionGroup>
+		
+		<!-- 传统Robotic配置 - 无嵌套结构 -->
+		<CollectionGroup name="LoadingRobotic" RobotName="ARM60J01001" StartAddress="D24500" length="100">
+			<Type name="LRobot_Status" address="D24500" DataType="Short"/>
+			<Type name="A_Status" address="D30000" DataType="Short"/>
+			<Type name="A_Hour" address="D30001" DataType="Short"/>
+			<Type name="A_Min" address="D30002" DataType="Short"/>
+		</CollectionGroup>
+		
+		<!-- 新的Parameter配置 - 有嵌套结构（不影响上面的配置） -->
+		<CollectionGroup name="Parameter" StartAddress="D28000" length="100">
+			<!-- 嵌套的实时值组 -->
+			<CollectionGroup name="RealTimeValues" StartAddress="D27044" length="50">
+				<Type name="Pressure_RT" address="D27044" DataType="Float"/>
+				<Type name="Temperature_RT" address="D27046" DataType="Float"/>
+			</CollectionGroup>
+			
+			<!-- 设定值组 -->
+			<Type name="Pressure_SV" address="D28000" DataType="Float"/>
+			<Type name="Pressure_SV_Min" address="D28002" DataType="Float"/>
+			<Type name="Pressure_SV_Max" address="D28004" DataType="Float"/>
+		</CollectionGroup>
+	</Device>
+</Configuration>
+

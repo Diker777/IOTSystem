@@ -1,0 +1,59 @@
+# Visual Studio
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+.vs/
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+build/
+bld/
+[Bb]in/
+[Oo]bj/
+
+# Debug files
+*.pdb
+*.InstallLog
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Log files
+*.log
+debug.log
+Log/
+LogMqtt/
+
+# Compiled files
+*.exe
+*.dll
+*.pdb
+
+# Config files (可能包含敏感信息)
+*.config.debug
+*.InstallLog
+
+# 7z archives
+*.7z
+
+# Package files
+packages/*/
+
+# 保留 packages.config
+!packages.config
+

@@ -1,0 +1,908 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Configuration>
+	<!-- ====================================================================
+	     全局MQTT主题配置（所有设备共用）
+	     
+	     部署新机台的简单步骤：
+	     1. 修改Device节点的name属性为新设备编号（如413TWG02）
+	     2. 修改Device节点的isEnable属性为True
+	     3. 完成！所有主题会自动使用新设备编号
+	     
+	     主题中的{deviceId}会自动替换为设备编号
+	     如需修改所有设备的主题格式，只需在此处修改一次即可
+	     ==================================================================== -->
+	<GlobalMqttTopicMappings>
+		<!-- PPMDAQ生产性能数据主题 -->
+		<Mapping groupName="PPMDAQ" topic="EVE/41J/EQP/NEW_PPM/{deviceId}" />
+		<!-- 轴扭矩和气缸数据主题 -->
+		<Mapping groupName="AxisCylinder" topic="EVE/41J/EQP/{deviceId}" />
+		<!-- 机械臂数据主题 -->
+		<Mapping groupName="Robotic" topic="EVE/41J/ROBOT/" />
+		<!-- 参数下发主题 -->
+		<Mapping groupName="ParameterDown" topic="CPSET/SVDOWN/{deviceId}" />
+		<!-- 参数上传主题 -->
+		<Mapping groupName="ParameterUpload" topic="EVE/41J/EQP/{deviceId}" />
+		<!-- 易损件寿命上传主题 -->
+		<Mapping groupName="WearableParts" topic="EVE/41J/EQP/SparePart/{deviceId}" />
+		<!-- 轴扭矩和气缸数据本地服务器主题（双写） -->
+		<Mapping groupName="AxisCylinderLocal" topic="EVE/41J/EQP/{deviceId}" />
+	</GlobalMqttTopicMappings>
+
+	<!--//Device name=设备编号，isEnable 是否启用 -->
+
+	<!--//952-2 极耳整形包胶机-->
+	<Device name="413TWG01" isEnable="False">
+		<!-- 自动使用全局主题配置，{deviceId}会替换为413TWG01 -->
+		<!-- 如需为此设备单独配置主题，可在此添加MqttTopicMappings节点 -->
+		
+		<!--//PPMDAQ-->
+		<CollectionGroup name="PPMDAQ" StartAddress="D23000" length="300">
+			<Type name="S_Feeding_Module" address="D23000" DataType="Float"/>
+			<Type name="S_Feeding_Module_Hour" address="D23100" DataType="Short"/>
+			<Type name="S_Feeding_Module_Min" address="D23101" DataType="Short"/>
+			<Type name="S_Feeding_Module_Sec" address="D23102" DataType="Short"/>
+			<Type name="S_Feeding_Module_MSec" address="D23103" DataType="Short"/>
+
+			<Type name="S_Scanning" address="D23002" DataType="Float"/>
+			<Type name="S_Scanning_Hour" address="D23104" DataType="Short"/>
+			<Type name="S_Scanning_Min" address="D23105" DataType="Short"/>
+			<Type name="S_Scanning_Sec" address="D23106" DataType="Short"/>
+			<Type name="S_Scanning_MSec" address="D23107" DataType="Short"/>
+
+			<Type name="S_Feeding_Transferring" address="D23004" DataType="Float"/>
+			<Type name="S_Feeding_Transferring_Hour" address="D23108" DataType="Short"/>
+			<Type name="S_Feeding_Transferring_Min" address="D23109" DataType="Short"/>
+			<Type name="S_Feeding_Transferring_Sec" address="D23110" DataType="Short"/>
+			<Type name="S_Feeding_Transferring_MSec" address="D23111" DataType="Short"/>
+
+			<Type name="S_Transfer_Module" address="D23006" DataType="Float"/>
+			<Type name="S_Transfer_Module_Hour" address="D23112" DataType="Short"/>
+			<Type name="S_Transfer_Module_Min" address="D23113" DataType="Short"/>
+			<Type name="S_Transfer_Module_Sec" address="D23114" DataType="Short"/>
+			<Type name="S_Transfer_Module_MSec" address="D23115" DataType="Short"/>
+
+			<Type name="S_Feeding_NG_Trolley_1" address="D23008" DataType="Float"/>
+			<Type name="S_Feeding_NG_Trolley_1_Hour" address="D23116" DataType="Short"/>
+			<Type name="S_Feeding_NG_Trolley_1_Min" address="D23117" DataType="Short"/>
+			<Type name="S_Feeding_NG_Trolley_1_Sec" address="D23118" DataType="Short"/>
+			<Type name="S_Feeding_NG_Trolley_1_MSec" address="D23119" DataType="Short"/>
+
+			<Type name="S_Feeding_CCD_Inspection_Platform" address="D23010" DataType="Float"/>
+			<Type name="S_Feeding_CCD_Inspection_Platform_Hour" address="D23120" DataType="Short"/>
+			<Type name="S_Feeding_CCD_Inspection_Platform_Min" address="D23121" DataType="Short"/>
+			<Type name="S_Feeding_CCD_Inspection_Platform_Sec" address="D23122" DataType="Short"/>
+			<Type name="S_Feeding_CCD_Inspection_Platform_MSec" address="D23123" DataType="Short"/>
+
+			<Type name="S_Feeding_NG_Trolley_2" address="D23012" DataType="Float"/>
+			<Type name="S_Feeding_NG_Trolley_2_Hour" address="D23124" DataType="Short"/>
+			<Type name="S_Feeding_NG_Trolley_2_Min" address="D23125" DataType="Short"/>
+			<Type name="S_Feeding_NG_Trolley_2_Sec" address="D23126" DataType="Short"/>
+			<Type name="S_Feeding_NG_Trolley_2_MSec" address="D23127" DataType="Short"/>
+
+			<Type name="S_Feeding_Positioning_Platform" address="D23014" DataType="Float"/>
+			<Type name="S_Feeding_Positioning_Platform_Hour" address="D23128" DataType="Short"/>
+			<Type name="S_Feeding_Positioning_Platform_Min" address="D23129" DataType="Short"/>
+			<Type name="S_Feeding_Positioning_Platform_Sec" address="D23130" DataType="Short"/>
+			<Type name="S_Feeding_Positioning_Platform_MSec" address="D23131" DataType="Short"/>
+
+			<Type name="S_Connector_Transfer" address="D23016" DataType="Float"/>
+			<Type name="S_Connector_Transfer_Hour" address="D23132" DataType="Short"/>
+			<Type name="S_Connector_Transfer_Min" address="D23133" DataType="Short"/>
+			<Type name="S_Connector_Transfer_Sec" address="D23134" DataType="Short"/>
+			<Type name="S_Connector_Transfer_MSec" address="D23135" DataType="Short"/>
+
+			<Type name="S_Return_Fixture" address="D23018" DataType="Float"/>
+			<Type name="S_Return_Fixture_Hour" address="D23136" DataType="Short"/>
+			<Type name="S_Return_Fixture_Min" address="D23137" DataType="Short"/>
+			<Type name="S_Return_Fixture_Sec" address="D23138" DataType="Short"/>
+			<Type name="S_Return_Fixture_MSec" address="D23139" DataType="Short"/>
+
+			<Type name="S_Feeding_NG_Trolley_3_Spare" address="D23020" DataType="Float"/>
+			<Type name="S_Feeding_NG_Trolley_3_Spare_Hour" address="D23140" DataType="Short"/>
+			<Type name="S_Feeding_NG_Trolley_3_Spare_Min" address="D23141" DataType="Short"/>
+			<Type name="S_Feeding_NG_Trolley_3_Spare_Sec" address="D23142" DataType="Short"/>
+			<Type name="S_Feeding_NG_Trolley_3_Spare_MSec" address="D23143" DataType="Short"/>
+
+			<Type name="S_Feeding_Fixture" address="D23022" DataType="Float"/>
+			<Type name="S_Feeding_Fixture_Hour" address="D23144" DataType="Short"/>
+			<Type name="S_Feeding_Fixture_Min" address="D23145" DataType="Short"/>
+			<Type name="S_Feeding_Fixture_Sec" address="D23146" DataType="Short"/>
+			<Type name="S_Feeding_Fixture_MSec" address="D23147" DataType="Short"/>
+
+			<Type name="S_Feeding_NG_Trolley_4_Spare" address="D23024" DataType="Float"/>
+			<Type name="S_Feeding_NG_Trolley_4_Spare_Hour" address="D23148" DataType="Short"/>
+			<Type name="S_Feeding_NG_Trolley_4_Spare_Min" address="D23149" DataType="Short"/>
+			<Type name="S_Feeding_NG_Trolley_4_Spare_Sec" address="D23150" DataType="Short"/>
+			<Type name="S_Feeding_NG_Trolley_4_Spare_MSec" address="D23151" DataType="Short"/>
+
+			<Type name="S_CCD_Pre_weld_Inspection" address="D23026" DataType="Float"/>
+			<Type name="S_CCD_Pre_weld_Inspection_Hour" address="D23152" DataType="Short"/>
+			<Type name="S_CCD_Pre_weld_Inspection_Min" address="D23153" DataType="Short"/>
+			<Type name="S_CCD_Pre_weld_Inspection_Sec" address="D23154" DataType="Short"/>
+			<Type name="S_CCD_Pre_weld_Inspection_MSec" address="D23155" DataType="Short"/>
+
+			<Type name="S_Welding_1" address="D23028" DataType="Float"/>
+			<Type name="S_Welding_1_Hour" address="D23156" DataType="Short"/>
+			<Type name="S_Welding_1_Min" address="D23157" DataType="Short"/>
+			<Type name="S_Welding_1_Sec" address="D23158" DataType="Short"/>
+			<Type name="S_Welding_1_MSec" address="D23159" DataType="Short"/>
+
+			<Type name="S_Welding_2" address="D23030" DataType="Float"/>
+			<Type name="S_Welding_2_Hour" address="D23160" DataType="Short"/>
+			<Type name="S_Welding_2_Min" address="D23161" DataType="Short"/>
+			<Type name="S_Welding_2_Sec" address="D23162" DataType="Short"/>
+			<Type name="S_Welding_2_MSec" address="D23163" DataType="Short"/>
+
+			<Type name="S_Welding_3" address="D23032" DataType="Float"/>
+			<Type name="S_Welding_3_Hour" address="D23164" DataType="Short"/>
+			<Type name="S_Welding_3_Min" address="D23165" DataType="Short"/>
+			<Type name="S_Welding_3_Sec" address="D23166" DataType="Short"/>
+			<Type name="S_Welding_3_MSec" address="D23167" DataType="Short"/>
+
+			<Type name="S_Welding_4" address="D23034" DataType="Float"/>
+			<Type name="S_Welding_4_Hour" address="D23168" DataType="Short"/>
+			<Type name="S_Welding_4_Min" address="D23169" DataType="Short"/>
+			<Type name="S_Welding_4_Sec" address="D23170" DataType="Short"/>
+			<Type name="S_Welding_4_MSec" address="D23171" DataType="Short"/>
+
+			<Type name="S_Welding_5" address="D23036" DataType="Float"/>
+			<Type name="S_Welding_5_Hour" address="D23172" DataType="Short"/>
+			<Type name="S_Welding_5_Min" address="D23173" DataType="Short"/>
+			<Type name="S_Welding_5_Sec" address="D23174" DataType="Short"/>
+			<Type name="S_Welding_5_MSec" address="D23175" DataType="Short"/>
+
+			<Type name="S_Welding_6" address="D23038" DataType="Float"/>
+			<Type name="S_Welding_6_Hour" address="D23176" DataType="Short"/>
+			<Type name="S_Welding_6_Min" address="D23177" DataType="Short"/>
+			<Type name="S_Welding_6_Sec" address="D23178" DataType="Short"/>
+			<Type name="S_Welding_6_MSec" address="D23179" DataType="Short"/>
+
+			<Type name="S_Aluminum_Connector_Feeding" address="D23040" DataType="Float"/>
+			<Type name="S_Aluminum_Connector_Feeding_Hour" address="D23180" DataType="Short"/>
+			<Type name="S_Aluminum_Connector_Feeding_Min" address="D23181" DataType="Short"/>
+			<Type name="S_Aluminum_Connector_Feeding_Sec" address="D23182" DataType="Short"/>
+			<Type name="S_Aluminum_Connector_Feeding_MSec" address="D23183" DataType="Short"/>
+
+			<Type name="S_Aluminum_Connector_Polarity_Detection" address="D23042" DataType="Float"/>
+			<Type name="S_Aluminum_Connector_Polarity_Detection_Hour" address="D23184" DataType="Short"/>
+			<Type name="S_Aluminum_Connector_Polarity_Detection_Min" address="D23185" DataType="Short"/>
+			<Type name="S_Aluminum_Connector_Polarity_Detection_Sec" address="D23186" DataType="Short"/>
+			<Type name="S_Aluminum_Connector_Polarity_Detection_MSec" address="D23187" DataType="Short"/>
+
+			<Type name="S_Transfer_Fixture" address="D23044" DataType="Float"/>
+			<Type name="S_Transfer_Fixture_Hour" address="D23188" DataType="Short"/>
+			<Type name="S_Transfer_Fixture_Min" address="D23189" DataType="Short"/>
+			<Type name="S_Transfer_Fixture_Sec" address="D23190" DataType="Short"/>
+			<Type name="S_Transfer_Fixture_MSec" address="D23191" DataType="Short"/>
+
+			<Type name="S_Copper_Connector_Feeding" address="D23046" DataType="Float"/>
+			<Type name="S_Copper_Connector_Feeding_Hour" address="D23192" DataType="Short"/>
+			<Type name="S_Copper_Connector_Feeding_Min" address="D23193" DataType="Short"/>
+			<Type name="S_Copper_Connector_Feeding_Sec" address="D23194" DataType="Short"/>
+			<Type name="S_Copper_Connector_Feeding_MSec" address="D23195" DataType="Short"/>
+
+			<Type name="S_Copper_Connector_Polarity_Detection" address="D23048" DataType="Float"/>
+			<Type name="S_Copper_Connector_Polarity_Detection_Hour" address="D23196" DataType="Short"/>
+			<Type name="S_Copper_Connector_Polarity_Detection_Min" address="D23197" DataType="Short"/>
+			<Type name="S_Copper_Connector_Polarity_Detection_Sec" address="D23198" DataType="Short"/>
+			<Type name="S_Copper_Connector_Polarity_Detection_MSec" address="D23199" DataType="Short"/>
+
+			<Type name="S_Aluminum_Clamp_Material_Tray" address="D23050" DataType="Float"/>
+			<Type name="S_Aluminum_Clamp_Material_Tray_Hour" address="D23200" DataType="Short"/>
+			<Type name="S_Aluminum_Clamp_Material_Tray_Min" address="D23201" DataType="Short"/>
+			<Type name="S_Aluminum_Clamp_Material_Tray_Sec" address="D23202" DataType="Short"/>
+			<Type name="S_Aluminum_Clamp_Material_Tray_MSec" address="D23203" DataType="Short"/>
+
+			<Type name="S_Copper_Clamp_Material_Tray" address="D23052" DataType="Float"/>
+			<Type name="S_Copper_Clamp_Material_Tray_Hour" address="D23204" DataType="Short"/>
+			<Type name="S_Copper_Clamp_Material_Tray_Min" address="D23205" DataType="Short"/>
+			<Type name="S_Copper_Clamp_Material_Tray_Sec" address="D23206" DataType="Short"/>
+			<Type name="S_Copper_Clamp_Material_Tray_MSec" address="D23207" DataType="Short"/>
+
+			<Type name="S_Connector_Feeding_Trolley" address="D23054" DataType="Float"/>
+			<Type name="S_Connector_Feeding_Trolley_Hour" address="D23208" DataType="Short"/>
+			<Type name="S_Connector_Feeding_Trolley_Min" address="D23209" DataType="Short"/>
+			<Type name="S_Connector_Feeding_Trolley_Sec" address="D23210" DataType="Short"/>
+			<Type name="S_Connector_Feeding_Trolley_MSec" address="D23211" DataType="Short"/>
+
+			<Type name="S_Unloading_Fixture" address="D23056" DataType="Float"/>
+			<Type name="S_Unloading_Fixture_Hour" address="D23212" DataType="Short"/>
+			<Type name="S_Unloading_Fixture_Min" address="D23213" DataType="Short"/>
+			<Type name="S_Unloading_Fixture_Sec" address="D23214" DataType="Short"/>
+			<Type name="S_Unloading_Fixture_MSec" address="D23215" DataType="Short"/>
+
+			<Type name="S_Welding_7" address="D23058" DataType="Float"/>
+			<Type name="S_Welding_7_Hour" address="D23216" DataType="Short"/>
+			<Type name="S_Welding_7_Min" address="D23217" DataType="Short"/>
+			<Type name="S_Welding_7_Sec" address="D23218" DataType="Short"/>
+			<Type name="S_Welding_7_MSec" address="D23219" DataType="Short"/>
+
+			<Type name="S_Welding_8" address="D23060" DataType="Float"/>
+			<Type name="S_Welding_8_Hour" address="D23220" DataType="Short"/>
+			<Type name="S_Welding_8_Min" address="D23221" DataType="Short"/>
+			<Type name="S_Welding_8_Sec" address="D23222" DataType="Short"/>
+			<Type name="S_Welding_8_MSec" address="D23223" DataType="Short"/>
+
+			<Type name="S_Welding_9" address="D23062" DataType="Float"/>
+			<Type name="S_Welding_9_Hour" address="D23224" DataType="Short"/>
+			<Type name="S_Welding_9_Min" address="D23225" DataType="Short"/>
+			<Type name="S_Welding_9_Sec" address="D23226" DataType="Short"/>
+			<Type name="S_Welding_9_MSec" address="D23227" DataType="Short"/>
+
+			<Type name="S_Welding_10" address="D23064" DataType="Float"/>
+			<Type name="S_Welding_10_Hour" address="D23228" DataType="Short"/>
+			<Type name="S_Welding_10_Min" address="D23229" DataType="Short"/>
+			<Type name="S_Welding_10_Sec" address="D23230" DataType="Short"/>
+			<Type name="S_Welding_10_MSec" address="D23231" DataType="Short"/>
+
+			<Type name="S_Welding_11" address="D23066" DataType="Float"/>
+			<Type name="S_Welding_11_Hour" address="D23232" DataType="Short"/>
+			<Type name="S_Welding_11_Min" address="D23233" DataType="Short"/>
+			<Type name="S_Welding_11_Sec" address="D23234" DataType="Short"/>
+			<Type name="S_Welding_11_MSec" address="D23235" DataType="Short"/>
+			<Type name="S_Welding_12" address="D23068" DataType="Float"/>
+			<Type name="S_Welding_12_Hour" address="D23236" DataType="Short"/>
+			<Type name="S_Welding_12_Min" address="D23237" DataType="Short"/>
+			<Type name="S_Welding_12_Sec" address="D23238" DataType="Short"/>
+			<Type name="S_Welding_12_MSec" address="D23239" DataType="Short"/>
+
+			<Type name="S_Dust_Removal" address="D23070" DataType="Float"/>
+			<Type name="S_Dust_Removal_Hour" address="D23240" DataType="Short"/>
+			<Type name="S_Dust_Removal_Min" address="D23241" DataType="Short"/>
+			<Type name="S_Dust_Removal_Sec" address="D23242" DataType="Short"/>
+			<Type name="S_Dust_Removal_MSec" address="D23243" DataType="Short"/>
+
+			<Type name="S_Cover_Plate_Transferring" address="D23072" DataType="Float"/>
+			<Type name="S_Cover_Plate_Transferring_Hour" address="D23244" DataType="Short"/>
+			<Type name="S_Cover_Plate_Transferring_Min" address="D23245" DataType="Short"/>
+			<Type name="S_Cover_Plate_Transferring_Sec" address="D23246" DataType="Short"/>
+			<Type name="S_Cover_Plate_Transferring_MSec" address="D23247" DataType="Short"/>
+
+			<Type name="S_CCD_Post_weld_Inspection" address="D23074" DataType="Float"/>
+			<Type name="S_CCD_Post_weld_Inspection_Hour" address="D23248" DataType="Short"/>
+			<Type name="S_CCD_Post_weld_Inspection_Min" address="D23249" DataType="Short"/>
+			<Type name="S_CCD_Post_weld_Inspection_Sec" address="D23250" DataType="Short"/>
+			<Type name="S_CCD_Post_weld_Inspection_MSec" address="D23251" DataType="Short"/>
+
+			<Type name="S_Taping_1" address="D23076" DataType="Float"/>
+			<Type name="S_Taping_1_Hour" address="D23252" DataType="Short"/>
+			<Type name="S_Taping_1_Min" address="D23253" DataType="Short"/>
+			<Type name="S_Taping_1_Sec" address="D23254" DataType="Short"/>
+			<Type name="S_Taping_1_MSec" address="D23255" DataType="Short"/>
+
+			<Type name="S_CCD_Inspection_for_Cell_Bottom_Cracks" address="D23078" DataType="Float"/>
+			<Type name="S_CCD_Inspection_for_Cell_Bottom_Cracks_Hour" address="D23256" DataType="Short"/>
+			<Type name="S_CCD_Inspection_for_Cell_Bottom_Cracks_Min" address="D23257" DataType="Short"/>
+			<Type name="S_CCD_Inspection_for_Cell_Bottom_Cracks_Sec" address="D23258" DataType="Short"/>
+			<Type name="S_CCD_Inspection_for_Cell_Bottom_Cracks_MSec" address="D23259" DataType="Short"/>
+
+			<Type name="S_Unloading_NG_Trolley_2_Spare" address="D23080" DataType="Float"/>
+			<Type name="S_Unloading_NG_Trolley_2_Spare_Hour" address="D23260" DataType="Short"/>
+			<Type name="S_Unloading_NG_Trolley_2_Spare_Min" address="D23261" DataType="Short"/>
+			<Type name="S_Unloading_NG_Trolley_2_Spare_Sec" address="D23262" DataType="Short"/>
+			<Type name="S_Unloading_NG_Trolley_2_Spare_MSec" address="D23263" DataType="Short"/>
+
+			<Type name="S_Taping_2" address="D23082" DataType="Float"/>
+			<Type name="S_Taping_2_Hour" address="D23264" DataType="Short"/>
+			<Type name="S_Taping_2_Min" address="D23265" DataType="Short"/>
+			<Type name="S_Taping_2_Sec" address="D23266" DataType="Short"/>
+			<Type name="S_Taping_2_MSec" address="D23267" DataType="Short"/>
+
+			<Type name="S_Taping_2_CCD_Inspection" address="D23084" DataType="Float"/>
+			<Type name="S_Taping_2_CCD_Inspection_Hour" address="D23268" DataType="Short"/>
+			<Type name="S_Taping_2_CCD_Inspection_Min" address="D23269" DataType="Short"/>
+			<Type name="S_Taping_2_CCD_Inspection_Sec" address="D23270" DataType="Short"/>
+			<Type name="S_Taping_2_CCD_Inspection_MSec" address="D23271" DataType="Short"/>
+
+			<Type name="S_Unloading_NG_Trolley_1" address="D23086" DataType="Float"/>
+			<Type name="S_Unloading_NG_Trolley_1_Hour" address="D23272" DataType="Short"/>
+			<Type name="S_Unloading_NG_Trolley_1_Min" address="D23273" DataType="Short"/>
+			<Type name="S_Unloading_NG_Trolley_1_Sec" address="D23274" DataType="Short"/>
+			<Type name="S_Unloading_NG_Trolley_1_MSec" address="D23275" DataType="Short"/>
+
+			<Type name="S_Unloading_Module" address="D23088" DataType="Float"/>
+			<Type name="S_Unloading_Module_Hour" address="D23276" DataType="Short"/>
+			<Type name="S_Unloading_Module_Min" address="D23277" DataType="Short"/>
+			<Type name="S_Unloading_Module_Sec" address="D23278" DataType="Short"/>
+			<Type name="S_Unloading_Module_MSec" address="D23279" DataType="Short"/>
+
+			<Type name="S_Buffer_Platform" address="D23090" DataType="Float"/>
+			<Type name="S_Buffer_Platform_Hour" address="D23280" DataType="Short"/>
+			<Type name="S_Buffer_Platform_Min" address="D23281" DataType="Short"/>
+			<Type name="S_Buffer_Platform_Sec" address="D23282" DataType="Short"/>
+			<Type name="S_Buffer_Platform_MSec" address="D23283" DataType="Short"/>
+
+			<Type name="S_Fixture_Spacing_Measurement" address="D23092" DataType="Float"/>
+			<Type name="S_Fixture_Spacing_Measurement_Hour" address="D23284" DataType="Short"/>
+			<Type name="S_Fixture_Spacing_Measurement_Min" address="D23285" DataType="Short"/>
+			<Type name="S_Fixture_Spacing_Measurement_Sec" address="D23286" DataType="Short"/>
+			<Type name="S_Fixture_Spacing_Measurement_MSec" address="D23287" DataType="Short"/>
+
+			<Type name="S_Taping_1_CCD_Inspection" address="D23094" DataType="Float"/>
+			<Type name="S_Taping_1_CCD_Inspection_Hour" address="D23288" DataType="Short"/>
+			<Type name="S_Taping_1_CCD_Inspection_Min" address="D23289" DataType="Short"/>
+			<Type name="S_Taping_1_CCD_Inspection_Sec" address="D23290" DataType="Short"/>
+			<Type name="S_Taping_1_CCD_Inspection_MSec" address="D23291" DataType="Short"/>
+
+			<!-- PPM值 -->
+			<Type name="PPM" address="D23096" DataType="Short"/>
+		</CollectionGroup>
+		<!--//参数上传（第四客户端）-->
+		<CollectionGroup name="Parameter" StartAddress="D28000" length="84">
+			<!-- 铜焊头使用寿命参数 -->
+			<Type name="CuHeadLifeSV" address="D28000" DataType="Float"/>
+			<Type name="CuHeadLifeSV_Min" address="D28002" DataType="Float"/>
+			<Type name="CuHeadLifeSV_Max" address="D28004" DataType="Float"/>
+
+			<!-- 铜焊座使用寿命参数 -->
+			<Type name="CuBaseLifeSV" address="D28006" DataType="Float"/>
+			<Type name="CuBaseLifeSV_Min" address="D28008" DataType="Float"/>
+			<Type name="CuBaseLifeSV_Max" address="D28010" DataType="Float"/>
+
+			<!-- 铝焊头使用寿命参数 -->
+			<Type name="AlHeadLifeSV" address="D28012" DataType="Float"/>
+			<Type name="AlHeadLifeSV_Min" address="D28014" DataType="Float"/>
+			<Type name="AlHeadLifeSV_Max" address="D28016" DataType="Float"/>
+
+			<!-- 铝焊座使用寿命参数 -->
+			<Type name="AlBaseLifeSV" address="D28018" DataType="Float"/>
+			<Type name="AlBaseLifeSV_Min" address="D28020" DataType="Float"/>
+			<Type name="AlBaseLifeSV_Max" address="D28022" DataType="Float"/>
+
+			<!-- 铜极耳预焊焊接振幅参数 -->
+			<Type name="CuTabPreAmpSV" address="D28024" DataType="Float"/>
+			<Type name="CuTabPreAmpSV_Min" address="D28026" DataType="Float"/>
+			<Type name="CuTabPreAmpSV_Max" address="D28028" DataType="Float"/>
+
+			<!-- 铜极耳预焊焊接能量参数 -->
+			<Type name="CuTabPreEnergySV" address="D28030" DataType="Float"/>
+			<Type name="CuTabPreEnergySV_Min" address="D28032" DataType="Float"/>
+			<Type name="CuTabPreEnergySV_Max" address="D28034" DataType="Float"/>
+
+			<!-- 铜极耳预焊焊接压力参数 -->
+			<Type name="CuTabPrePressSV" address="D28036" DataType="Float"/>
+			<Type name="CuTabPrePressSV_Min" address="D28038" DataType="Float"/>
+			<Type name="CuTabPrePressSV_Max" address="D28040" DataType="Float"/>
+
+			<!-- 铜极耳预焊焊接功率参数 -->
+			<Type name="CuTabPrePowerSV" address="D28042" DataType="Float"/>
+			<Type name="CuTabPrePowerSV_Min" address="D28044" DataType="Float"/>
+			<Type name="CuTabPrePowerSV_Max" address="D28046" DataType="Float"/>
+
+			<!-- 铜极耳预焊焊接时间参数 -->
+			<Type name="CuTabPreTimeSV" address="D28048" DataType="Float"/>
+			<Type name="CuTabPreTimeSV_Min" address="D28050" DataType="Float"/>
+			<Type name="CuTabPreTimeSV_Max" address="D28052" DataType="Float"/>
+
+			<!-- 铝极耳预焊焊接振幅参数 -->
+			<Type name="AlTabPreAmpSV" address="D28054" DataType="Float"/>
+			<Type name="AlTabPreAmpSV_Min" address="D28056" DataType="Float"/>
+			<Type name="AlTabPreAmpSV_Max" address="D28058" DataType="Float"/>
+
+			<!-- 铝极耳预焊焊接能量参数 -->
+			<Type name="AlTabPreEnergySV" address="D28060" DataType="Float"/>
+			<Type name="AlTabPreEnergySV_Min" address="D28062" DataType="Float"/>
+			<Type name="AlTabPreEnergySV_Max" address="D28064" DataType="Float"/>
+
+			<!-- 铝极耳预焊焊接压力参数 -->
+			<Type name="AlTabPrePressSV" address="D28066" DataType="Float"/>
+			<Type name="AlTabPrePressSV_Min" address="D28068" DataType="Float"/>
+			<Type name="AlTabPrePressSV_Max" address="D28070" DataType="Float"/>
+
+			<!-- 铝极耳预焊焊接功率参数 -->
+			<Type name="AlTabPrePowerSV" address="D28072" DataType="Float"/>
+			<Type name="AlTabPrePowerSV_Min" address="D28074" DataType="Float"/>
+			<Type name="AlTabPrePowerSV_Max" address="D28076" DataType="Float"/>
+
+			<!-- 铝极耳预焊焊接时间参数 -->
+			<Type name="AlTabPreTimeSV" address="D28078" DataType="Float"/>
+			<Type name="AlTabPreTimeSV_Min" address="D28080" DataType="Float"/>
+			<Type name="AlTabPreTimeSV_Max" address="D28082" DataType="Float"/>
+
+			<!-- 预留地址说明 -->
+			<!-- 下一个可用标准值地址从D28084开始 -->
+			<!-- 后续参数建议按+2地址间隔连续分配 -->
+		</CollectionGroup>
+		<!--//轴参数-->
+		<CollectionGroup name="Axis" StartAddress="D20098" length="600">
+			<Type name="Equipment_Status" address="D20098" DataType="Float"/>
+			<Type name="MaterialInfeed_RotaryAxis_Torque" address="D20100" DataType="Float"/>
+			<Type name="MaterialInfeed_Rotation_RotaryAxis_Torque" address="D20102" DataType="Float"/>
+			<Type name="MaterialInfeed_PickCellOuter_VerticalAxis_Torque" address="D20104" DataType="Float"/>
+			<Type name="MaterialInfeed_PickCellOuter_HorizontalAxis_Torque" address="D20106" DataType="Float"/>
+			<Type name="MaterialInfeed_PickCellInner_VerticalAxis_Torque" address="D20108" DataType="Float"/>
+			<Type name="MaterialInfeed_PickCellInner_HorizontalAxis_Torque" address="D20110" DataType="Float"/>
+			<Type name="Maglev_MaterialInfeedGripper_VerticalAxis_Torque" address="D20112" DataType="Float"/>
+			<Type name="Crimping_VerticalAxis_Torque" address="D20114" DataType="Float"/>
+			<Type name="Crimping_Inner1_HorizontalAxis_Torque" address="D20116" DataType="Float"/>
+			<Type name="Crimping_Inner2_HorizontalAxis_Torque" address="D20118" DataType="Float"/>
+			<Type name="Crimping_Inner3_HorizontalAxis_Torque" address="D20120" DataType="Float"/>
+			<Type name="Crimping_Inner4_HorizontalAxis_Torque" address="D20122" DataType="Float"/>
+			<Type name="Crimping_Outer1_HorizontalAxis_Torque" address="D20124" DataType="Float"/>
+			<Type name="Crimping_Outer2_HorizontalAxis_Torque" address="D20126" DataType="Float"/>
+			<Type name="Crimping_Outer3_HorizontalAxis_Torque" address="D20128" DataType="Float"/>
+			<Type name="Crimping_Outer4_HorizontalAxis_Torque" address="D20130" DataType="Float"/>
+			<Type name="Flattening_Unit1_VerticalAxis_Torque" address="D20132" DataType="Float"/>
+			<Type name="Flattening_Unit2_VerticalAxis_Torque" address="D20134" DataType="Float"/>
+			<Type name="Flattening_Unit3_VerticalAxis_Torque" address="D20136" DataType="Float"/>
+			<Type name="Flattening_Unit4_VerticalAxis_Torque" address="D20138" DataType="Float"/>
+			<Type name="Flattening_Unit5_VerticalAxis_Torque" address="D20140" DataType="Float"/>
+			<Type name="Flattening_Unit6_VerticalAxis_Torque" address="D20142" DataType="Float"/>
+			<Type name="Flattening_Unit7_VerticalAxis_Torque" address="D20144" DataType="Float"/>
+			<Type name="Flattening_Unit8_VerticalAxis_Torque" address="D20146" DataType="Float"/>
+			<Type name="Flattening_Inner1_HorizontalAxis_Torque" address="D20148" DataType="Float"/>
+			<Type name="Flattening_Inner2_HorizontalAxis_Torque" address="D20150" DataType="Float"/>
+			<Type name="Flattening_Inner3_HorizontalAxis_Torque" address="D20152" DataType="Float"/>
+			<Type name="Flattening_Inner4_HorizontalAxis_Torque" address="D20154" DataType="Float"/>
+			<Type name="Flattening_Inner5_HorizontalAxis_Torque" address="D20156" DataType="Float"/>
+			<Type name="Flattening_Inner6_HorizontalAxis_Torque" address="D20158" DataType="Float"/>
+			<Type name="Flattening_Inner7_HorizontalAxis_Torque" address="D20160" DataType="Float"/>
+			<Type name="Flattening_Inner8_HorizontalAxis_Torque" address="D20162" DataType="Float"/>
+			<Type name="Flattening_Outer1_HorizontalAxis_Torque" address="D20164" DataType="Float"/>
+			<Type name="Flattening_Outer2_HorizontalAxis_Torque" address="D20166" DataType="Float"/>
+			<Type name="Flattening_Outer3_HorizontalAxis_Torque" address="D20168" DataType="Float"/>
+			<Type name="Flattening_Outer4_HorizontalAxis_Torque" address="D20170" DataType="Float"/>
+			<Type name="Flattening_Outer5_HorizontalAxis_Torque" address="D20172" DataType="Float"/>
+			<Type name="Flattening_Outer6_HorizontalAxis_Torque" address="D20174" DataType="Float"/>
+			<Type name="Flattening_Outer7_HorizontalAxis_Torque" address="D20176" DataType="Float"/>
+			<Type name="Flattening_Outer8_HorizontalAxis_Torque" address="D20178" DataType="Float"/>
+			<Type name="CellDimensionInspection_Unit1_HorizontalAxis_Torque" address="D20180" DataType="Float"/>
+			<Type name="CellDimensionInspection_Unit2_HorizontalAxis_Torque" address="D20182" DataType="Float"/>
+			<Type name="TapeApplication_Channel1_1_PositioningAxis_Torque" address="D20184" DataType="Float"/>
+			<Type name="TapeApplication_Channel1_1_RotaryAxis_Torque" address="D20186" DataType="Float"/>
+			<Type name="TapeApplication_Channel1_1_VerticalAxis_Torque" address="D20188" DataType="Float"/>
+			<Type name="TapeApplication_Channel1_2_PositioningAxis_Torque" address="D20190" DataType="Float"/>
+			<Type name="TapeApplication_Channel1_2_RotaryAxis_Torque" address="D20192" DataType="Float"/>
+			<Type name="TapeApplication_Channel1_2_VerticalAxis_Torque" address="D20194" DataType="Float"/>
+			<Type name="TapeApplication_Channel2_1_PositioningAxis_Torque" address="D20196" DataType="Float"/>
+			<Type name="TapeApplication_Channel2_1_RotaryAxis_Torque" address="D20198" DataType="Float"/>
+			<Type name="TapeApplication_Channel2_1_VerticalAxis_Torque" address="D20200" DataType="Float"/>
+			<Type name="TapeApplication_Channel2_2_PositioningAxis_Torque" address="D20202" DataType="Float"/>
+			<Type name="TapeApplication_Channel2_2_RotaryAxis_Torque" address="D20204" DataType="Float"/>
+			<Type name="TapeApplication_Channel2_2_VerticalAxis_Torque" address="D20206" DataType="Float"/>
+			<Type name="TapeApplication_Channel3_1_PositioningAxis_Torque" address="D20208" DataType="Float"/>
+			<Type name="TapeApplication_Channel3_1_RotaryAxis_Torque" address="D20210" DataType="Float"/>
+			<Type name="TapeApplication_Channel3_1_VerticalAxis_Torque" address="D20212" DataType="Float"/>
+			<Type name="TapeApplication_Channel3_2_PositioningAxis_Torque" address="D20214" DataType="Float"/>
+			<Type name="TapeApplication_Channel3_2_RotaryAxis_Torque" address="D20216" DataType="Float"/>
+			<Type name="TapeApplication_Channel3_2_VerticalAxis_Torque" address="D20218" DataType="Float"/>
+			<Type name="Smoothing_Unit1_VerticalAxis_Torque" address="D20220" DataType="Float"/>
+			<Type name="Smoothing_Unit1_HorizontalAxis_Torque" address="D20222" DataType="Float"/>
+			<Type name="Smoothing_Unit2_VerticalAxis_Torque" address="D20224" DataType="Float"/>
+			<Type name="Smoothing_Unit2_HorizontalAxis_Torque" address="D20226" DataType="Float"/>
+			<Type name="UnloadingRobot_LeftBeltAxis_Torque" address="D20228" DataType="Float"/>
+			<Type name="UnloadingRobot_RightBeltAxis_Torque" address="D20230" DataType="Float"/>
+			<Type name="Maglev_Unloading_GripperOpenVerticalAxis_Torque" address="D20232" DataType="Float"/>
+			<Type name="Maglev_Unloading_TransferVerticalAxis_Torque" address="D20234" DataType="Float"/>
+			<Type name="Maglev_Unloading_TransferHorizontalAxis_Torque" address="D20236" DataType="Float"/>
+			<Type name="Maglev_Unloading_TransferRotaryAxis_Torque" address="D20238" DataType="Float"/>
+			<Type name="GoNoGoInspection_VerticalAxis_Torque" address="D20240" DataType="Float"/>
+			<Type name="UnloadingTransfer_VerticalAxis_Torque" address="D20242" DataType="Float"/>
+			<Type name="UnloadingTransfer_HorizontalAxis_Torque" address="D20244" DataType="Float"/>
+			<Type name="MaterialInfeed_RotaryAxis_AxisSpeed" address="D20246" DataType="Float"/>
+			<Type name="MaterialInfeed_Rotation_RotaryAxis_AxisSpeed" address="D20248" DataType="Float"/>
+			<Type name="MaterialInfeed_PickCellOuter_VerticalAxis_AxisSpeed" address="D20250" DataType="Float"/>
+			<Type name="MaterialInfeed_PickCellOuter_HorizontalAxis_AxisSpeed" address="D20252" DataType="Float"/>
+			<Type name="MaterialInfeed_PickCellInner_VerticalAxis_AxisSpeed" address="D20254" DataType="Float"/>
+			<Type name="MaterialInfeed_PickCellInner_HorizontalAxis_AxisSpeed" address="D20256" DataType="Float"/>
+			<Type name="Maglev_MaterialInfeedGripper_VerticalAxis_AxisSpeed" address="D20258" DataType="Float"/>
+			<Type name="Crimping_VerticalAxis_AxisSpeed" address="D20260" DataType="Float"/>
+			<Type name="Crimping_Inner1_HorizontalAxis_AxisSpeed" address="D20262" DataType="Float"/>
+			<Type name="Crimping_Inner2_HorizontalAxis_AxisSpeed" address="D20264" DataType="Float"/>
+			<Type name="Crimping_Inner3_HorizontalAxis_AxisSpeed" address="D20266" DataType="Float"/>
+			<Type name="Crimping_Inner4_HorizontalAxis_AxisSpeed" address="D20268" DataType="Float"/>
+			<Type name="Crimping_Outer1_HorizontalAxis_AxisSpeed" address="D20270" DataType="Float"/>
+			<Type name="Crimping_Outer2_HorizontalAxis_AxisSpeed" address="D20272" DataType="Float"/>
+			<Type name="Crimping_Outer3_HorizontalAxis_AxisSpeed" address="D20274" DataType="Float"/>
+			<Type name="Crimping_Outer4_HorizontalAxis_AxisSpeed" address="D20276" DataType="Float"/>
+			<Type name="Flattening_Unit1_VerticalAxis_AxisSpeed" address="D20278" DataType="Float"/>
+			<Type name="Flattening_Unit2_VerticalAxis_AxisSpeed" address="D20280" DataType="Float"/>
+			<Type name="Flattening_Unit3_VerticalAxis_AxisSpeed" address="D20282" DataType="Float"/>
+			<Type name="Flattening_Unit4_VerticalAxis_AxisSpeed" address="D20284" DataType="Float"/>
+			<Type name="Flattening_Unit5_VerticalAxis_AxisSpeed" address="D20286" DataType="Float"/>
+			<Type name="Flattening_Unit6_VerticalAxis_AxisSpeed" address="D20288" DataType="Float"/>
+			<Type name="Flattening_Unit7_VerticalAxis_AxisSpeed" address="D20290" DataType="Float"/>
+			<Type name="Flattening_Unit8_VerticalAxis_AxisSpeed" address="D20292" DataType="Float"/>
+			<Type name="Flattening_Inner1_HorizontalAxis_AxisSpeed" address="D20294" DataType="Float"/>
+			<Type name="Flattening_Inner2_HorizontalAxis_AxisSpeed" address="D20296" DataType="Float"/>
+			<Type name="Flattening_Inner3_HorizontalAxis_AxisSpeed" address="D20298" DataType="Float"/>
+			<Type name="Flattening_Inner4_HorizontalAxis_AxisSpeed" address="D20300" DataType="Float"/>
+			<Type name="Flattening_Inner5_HorizontalAxis_AxisSpeed" address="D20302" DataType="Float"/>
+			<Type name="Flattening_Inner6_HorizontalAxis_AxisSpeed" address="D20304" DataType="Float"/>
+			<Type name="Flattening_Inner7_HorizontalAxis_AxisSpeed" address="D20306" DataType="Float"/>
+			<Type name="Flattening_Inner8_HorizontalAxis_AxisSpeed" address="D20308" DataType="Float"/>
+			<Type name="Flattening_Outer1_HorizontalAxis_AxisSpeed" address="D20310" DataType="Float"/>
+			<Type name="Flattening_Outer2_HorizontalAxis_AxisSpeed" address="D20312" DataType="Float"/>
+			<Type name="Flattening_Outer3_HorizontalAxis_AxisSpeed" address="D20314" DataType="Float"/>
+			<Type name="Flattening_Outer4_HorizontalAxis_AxisSpeed" address="D20316" DataType="Float"/>
+			<Type name="Flattening_Outer5_HorizontalAxis_AxisSpeed" address="D20318" DataType="Float"/>
+			<Type name="Flattening_Outer6_HorizontalAxis_AxisSpeed" address="D20320" DataType="Float"/>
+			<Type name="Flattening_Outer7_HorizontalAxis_AxisSpeed" address="D20322" DataType="Float"/>
+			<Type name="Flattening_Outer8_HorizontalAxis_AxisSpeed" address="D20324" DataType="Float"/>
+			<Type name="CellDimensionInspection_Unit1_HorizontalAxis_AxisSpeed" address="D20326" DataType="Float"/>
+			<Type name="CellDimensionInspection_Unit2_HorizontalAxis_AxisSpeed" address="D20328" DataType="Float"/>
+			<Type name="TapeApplication_Channel1_1_PositioningAxis_AxisSpeed" address="D20330" DataType="Float"/>
+			<Type name="TapeApplication_Channel1_1_RotaryAxis_AxisSpeed" address="D20332" DataType="Float"/>
+			<Type name="TapeApplication_Channel1_1_VerticalAxis_AxisSpeed" address="D20334" DataType="Float"/>
+			<Type name="TapeApplication_Channel1_2_PositioningAxis_AxisSpeed" address="D20336" DataType="Float"/>
+			<Type name="TapeApplication_Channel1_2_RotaryAxis_AxisSpeed" address="D20338" DataType="Float"/>
+			<Type name="TapeApplication_Channel1_2_VerticalAxis_AxisSpeed" address="D20340" DataType="Float"/>
+			<Type name="TapeApplication_Channel2_1_PositioningAxis_AxisSpeed" address="D20342" DataType="Float"/>
+			<Type name="TapeApplication_Channel2_1_RotaryAxis_AxisSpeed" address="D20344" DataType="Float"/>
+			<Type name="TapeApplication_Channel2_1_VerticalAxis_AxisSpeed" address="D20346" DataType="Float"/>
+			<Type name="TapeApplication_Channel2_2_PositioningAxis_AxisSpeed" address="D20348" DataType="Float"/>
+			<Type name="TapeApplication_Channel2_2_RotaryAxis_AxisSpeed" address="D20350" DataType="Float"/>
+			<Type name="TapeApplication_Channel2_2_VerticalAxis_AxisSpeed" address="D20352" DataType="Float"/>
+			<Type name="TapeApplication_Channel3_1_PositioningAxis_AxisSpeed" address="D20354" DataType="Float"/>
+			<Type name="TapeApplication_Channel3_1_RotaryAxis_AxisSpeed" address="D20356" DataType="Float"/>
+			<Type name="TapeApplication_Channel3_1_VerticalAxis_AxisSpeed" address="D20358" DataType="Float"/>
+			<Type name="TapeApplication_Channel3_2_PositioningAxis_AxisSpeed" address="D20360" DataType="Float"/>
+			<Type name="TapeApplication_Channel3_2_RotaryAxis_AxisSpeed" address="D20362" DataType="Float"/>
+			<Type name="TapeApplication_Channel3_2_VerticalAxis_AxisSpeed" address="D20364" DataType="Float"/>
+			<Type name="Smoothing_Unit1_VerticalAxis_AxisSpeed" address="D20366" DataType="Float"/>
+			<Type name="Smoothing_Unit1_HorizontalAxis_AxisSpeed" address="D20368" DataType="Float"/>
+			<Type name="Smoothing_Unit2_VerticalAxis_AxisSpeed" address="D20370" DataType="Float"/>
+			<Type name="Smoothing_Unit2_HorizontalAxis_AxisSpeed" address="D20372" DataType="Float"/>
+			<Type name="UnloadingRobot_LeftBeltAxis_AxisSpeed" address="D20374" DataType="Float"/>
+			<Type name="UnloadingRobot_RightBeltAxis_AxisSpeed" address="D20376" DataType="Float"/>
+			<Type name="Maglev_Unloading_GripperOpenVerticalAxis_AxisSpeed" address="D20378" DataType="Float"/>
+			<Type name="Maglev_Unloading_TransferVerticalAxis_AxisSpeed" address="D20380" DataType="Float"/>
+			<Type name="Maglev_Unloading_TransferHorizontalAxis_AxisSpeed" address="D20382" DataType="Float"/>
+			<Type name="Maglev_Unloading_TransferRotaryAxis_AxisSpeed" address="D20384" DataType="Float"/>
+			<Type name="GoNoGoInspection_VerticalAxis_AxisSpeed" address="D20386" DataType="Float"/>
+			<Type name="UnloadingTransfer_VerticalAxis_AxisSpeed" address="D20388" DataType="Float"/>
+			<Type name="UnloadingTransfer_HorizontalAxis_AxisSpeed" address="D20390" DataType="Float"/>
+			<Type name="Welder_Channel1_1_PickCurrentCollectorTransfer_Torque" address="D20392" DataType="Float"/>
+			<Type name="Welder_Channel1_1_CCDRotaryAxis_Torque" address="D20394" DataType="Float"/>
+			<Type name="Welder_Channel1_1_CCDTransferAxis_Torque" address="D20396" DataType="Float"/>
+			<Type name="Welder_Channel1_1_FlipAxis_Torque" address="D20398" DataType="Float"/>
+			<Type name="Welder_Channel1_1_FlipTransferMover_Torque" address="D20400" DataType="Float"/>
+			<Type name="Welder_Channel1_1_WeldClawHorizontalAxis_Torque" address="D20402" DataType="Float"/>
+			<Type name="Welder_Welding1_HorizontalAxis_Torque" address="D20404" DataType="Float"/>
+			<Type name="Welder_Welding1_LateralAxis_Torque" address="D20406" DataType="Float"/>
+			<Type name="Welder_Channel1_2_PickCurrentCollectorTransfer_Torque" address="D20408" DataType="Float"/>
+			<Type name="Welder_Channel1_2_CCDRotaryAxis_Torque" address="D20410" DataType="Float"/>
+			<Type name="Welder_Channel1_2_CCDTransferAxis_Torque" address="D20412" DataType="Float"/>
+			<Type name="Welder_Channel1_2_FlipAxis_Torque" address="D20414" DataType="Float"/>
+			<Type name="Welder_Channel1_2_FlipTransferMover_Torque" address="D20416" DataType="Float"/>
+			<Type name="Welder_Channel1_2_WeldClawHorizontalAxis_Torque" address="D20418" DataType="Float"/>
+			<Type name="Welder_Channel2_1_PickCurrentCollectorTransfer_Torque" address="D20420" DataType="Float"/>
+			<Type name="Welder_Channel2_1_CCDRotaryAxis_Torque" address="D20422" DataType="Float"/>
+			<Type name="Welder_Channel2_1_CCDTransferAxis_Torque" address="D20424" DataType="Float"/>
+			<Type name="Welder_Channel2_1_FlipAxis_Torque" address="D20426" DataType="Float"/>
+			<Type name="Welder_Channel2_1_FlipTransferMover_Torque" address="D20428" DataType="Float"/>
+			<Type name="Welder_Channel2_1_WeldClawHorizontalAxis_Torque" address="D20430" DataType="Float"/>
+			<Type name="Welder_Welding2_HorizontalAxis_Torque" address="D20432" DataType="Float"/>
+			<Type name="Welder_Welding2_LateralAxis_Torque" address="D20434" DataType="Float"/>
+			<Type name="Welder_Channel2_2_PickCurrentCollectorTransfer_Torque" address="D20436" DataType="Float"/>
+			<Type name="Welder_Channel2_2_CCDRotaryAxis_Torque" address="D20438" DataType="Float"/>
+			<Type name="Welder_Channel2_2_CCDTransferAxis_Torque" address="D20440" DataType="Float"/>
+			<Type name="Welder_Channel2_2_FlipAxis_Torque" address="D20442" DataType="Float"/>
+			<Type name="Welder_Channel2_2_FlipTransferMover_Torque" address="D20444" DataType="Float"/>
+			<Type name="Welder_Channel2_2_WeldClawHorizontalAxis_Torque" address="D20446" DataType="Float"/>
+			<Type name="Welder_Channel3_1_PickCurrentCollectorTransfer_Torque" address="D20448" DataType="Float"/>
+			<Type name="Welder_Channel3_1_CCDRotaryAxis_Torque" address="D20450" DataType="Float"/>
+			<Type name="Welder_Channel3_1_CCDTransferAxis_Torque" address="D20452" DataType="Float"/>
+			<Type name="Welder_Channel3_1_FlipAxis_Torque" address="D20454" DataType="Float"/>
+			<Type name="Welder_Channel3_1_FlipTransferMover_Torque" address="D20456" DataType="Float"/>
+			<Type name="Welder_Channel3_1_WeldClawHorizontalAxis_Torque" address="D20458" DataType="Float"/>
+			<Type name="Welder_Welding3_HorizontalAxis_Torque" address="D20460" DataType="Float"/>
+			<Type name="Welder_Welding3_LateralAxis_Torque" address="D20462" DataType="Float"/>
+			<Type name="Welder_Channel3_2_PickCurrentCollectorTransfer_Torque" address="D20464" DataType="Float"/>
+			<Type name="Welder_Channel3_2_CCDRotaryAxis_Torque" address="D20466" DataType="Float"/>
+			<Type name="Welder_Channel3_2_CCDTransferAxis_Torque" address="D20468" DataType="Float"/>
+			<Type name="Welder_Channel3_2_FlipAxis_Torque" address="D20470" DataType="Float"/>
+			<Type name="Welder_Channel3_2_FlipTransferMover_Torque" address="D20472" DataType="Float"/>
+			<Type name="Welder_Channel3_2_WeldClawHorizontalAxis_Torque" address="D20474" DataType="Float"/>
+			<Type name="Welder_Channel4_1_PickCurrentCollectorTransfer_Torque" address="D20476" DataType="Float"/>
+			<Type name="Welder_Channel4_1_CCDRotaryAxis_Torque" address="D20478" DataType="Float"/>
+			<Type name="Welder_Channel4_1_CCDTransferAxis_Torque" address="D20480" DataType="Float"/>
+			<Type name="Welder_Channel4_1_FlipAxis_Torque" address="D20482" DataType="Float"/>
+			<Type name="Welder_Channel4_1_FlipTransferMover_Torque" address="D20484" DataType="Float"/>
+			<Type name="Welder_Channel4_1_WeldClawHorizontalAxis_Torque" address="D20486" DataType="Float"/>
+			<Type name="Welder_Welding4_HorizontalAxis_Torque" address="D20488" DataType="Float"/>
+			<Type name="Welder_Welding4_LateralAxis_Torque" address="D20490" DataType="Float"/>
+			<Type name="Welder_Channel4_2_PickCurrentCollectorTransfer_Torque" address="D20492" DataType="Float"/>
+			<Type name="Welder_Channel4_2_CCDRotaryAxis_Torque" address="D20494" DataType="Float"/>
+			<Type name="Welder_Channel4_2_CCDTransferAxis_Torque" address="D20496" DataType="Float"/>
+			<Type name="Welder_Channel4_2_FlipAxis_Torque" address="D20498" DataType="Float"/>
+			<Type name="Welder_Channel4_2_FlipTransferMover_Torque" address="D20500" DataType="Float"/>
+			<Type name="Welder_Channel4_2_WeldClawHorizontalAxis_Torque" address="D20502" DataType="Float"/>
+			<Type name="CurrentCollector_ReturnBeltAxis_Torque" address="D20504" DataType="Float"/>
+			<Type name="Welder_Channel1_1_PickCurrentCollectorTransfer_AxisSpeed" address="D20506" DataType="Float"/>
+			<Type name="Welder_Channel1_1_CCDRotaryAxis_AxisSpeed" address="D20508" DataType="Float"/>
+			<Type name="Welder_Channel1_1_CCDTransferAxis_AxisSpeed" address="D20510" DataType="Float"/>
+			<Type name="Welder_Channel1_1_FlipAxis_AxisSpeed" address="D20512" DataType="Float"/>
+			<Type name="Welder_Channel1_1_FlipTransferMover_AxisSpeed" address="D20514" DataType="Float"/>
+			<Type name="Welder_Channel1_1_WeldClawHorizontalAxis_AxisSpeed" address="D20516" DataType="Float"/>
+			<Type name="Welder_Welding1_HorizontalAxis_AxisSpeed" address="D20518" DataType="Float"/>
+			<Type name="Welder_Welding1_LateralAxis_AxisSpeed" address="D20520" DataType="Float"/>
+			<Type name="Welder_Channel1_2_PickCurrentCollectorTransfer_AxisSpeed" address="D20522" DataType="Float"/>
+			<Type name="Welder_Channel1_2_CCDRotaryAxis_AxisSpeed" address="D20524" DataType="Float"/>
+			<Type name="Welder_Channel1_2_CCDTransferAxis_AxisSpeed" address="D20526" DataType="Float"/>
+			<Type name="Welder_Channel1_2_FlipAxis_AxisSpeed" address="D20528" DataType="Float"/>
+			<Type name="Welder_Channel1_2_FlipTransferMover_AxisSpeed" address="D20530" DataType="Float"/>
+			<Type name="Welder_Channel1_2_WeldClawHorizontalAxis_AxisSpeed" address="D20532" DataType="Float"/>
+			<Type name="Welder_Channel2_1_PickCurrentCollectorTransfer_AxisSpeed" address="D20534" DataType="Float"/>
+			<Type name="Welder_Channel2_1_CCDRotaryAxis_AxisSpeed" address="D20536" DataType="Float"/>
+			<Type name="Welder_Channel2_1_CCDTransferAxis_AxisSpeed" address="D20538" DataType="Float"/>
+			<Type name="Welder_Channel2_1_FlipAxis_AxisSpeed" address="D20540" DataType="Float"/>
+			<Type name="Welder_Channel2_1_FlipTransferMover_AxisSpeed" address="D20542" DataType="Float"/>
+			<Type name="Welder_Channel2_1_WeldClawHorizontalAxis_AxisSpeed" address="D20544" DataType="Float"/>
+			<Type name="Welder_Welding2_HorizontalAxis_AxisSpeed" address="D20546" DataType="Float"/>
+			<Type name="Welder_Welding2_LateralAxis_AxisSpeed" address="D20548" DataType="Float"/>
+			<Type name="Welder_Channel2_2_PickCurrentCollectorTransfer_AxisSpeed" address="D20550" DataType="Float"/>
+			<Type name="Welder_Channel2_2_CCDRotaryAxis_AxisSpeed" address="D20552" DataType="Float"/>
+			<Type name="Welder_Channel2_2_CCDTransferAxis_AxisSpeed" address="D20554" DataType="Float"/>
+			<Type name="Welder_Channel2_2_FlipAxis_AxisSpeed" address="D20556" DataType="Float"/>
+			<Type name="Welder_Channel2_2_FlipTransferMover_AxisSpeed" address="D20558" DataType="Float"/>
+			<Type name="Welder_Channel2_2_WeldClawHorizontalAxis_AxisSpeed" address="D20560" DataType="Float"/>
+			<Type name="Welder_Channel3_1_PickCurrentCollectorTransfer_AxisSpeed" address="D20562" DataType="Float"/>
+			<Type name="Welder_Channel3_1_CCDRotaryAxis_AxisSpeed" address="D20564" DataType="Float"/>
+			<Type name="Welder_Channel3_1_CCDTransferAxis_AxisSpeed" address="D20566" DataType="Float"/>
+			<Type name="Welder_Channel3_1_FlipAxis_AxisSpeed" address="D20568" DataType="Float"/>
+			<Type name="Welder_Channel3_1_FlipTransferMover_AxisSpeed" address="D20570" DataType="Float"/>
+			<Type name="Welder_Channel3_1_WeldClawHorizontalAxis_AxisSpeed" address="D20572" DataType="Float"/>
+			<Type name="Welder_Welding3_HorizontalAxis_AxisSpeed" address="D20574" DataType="Float"/>
+			<Type name="Welder_Welding3_LateralAxis_AxisSpeed" address="D20576" DataType="Float"/>
+			<Type name="Welder_Channel3_2_PickCurrentCollectorTransfer_AxisSpeed" address="D20578" DataType="Float"/>
+			<Type name="Welder_Channel3_2_CCDRotaryAxis_AxisSpeed" address="D20580" DataType="Float"/>
+			<Type name="Welder_Channel3_2_CCDTransferAxis_AxisSpeed" address="D20582" DataType="Float"/>
+			<Type name="Welder_Channel3_2_FlipAxis_AxisSpeed" address="D20584" DataType="Float"/>
+			<Type name="Welder_Channel3_2_FlipTransferMover_AxisSpeed" address="D20586" DataType="Float"/>
+			<Type name="Welder_Channel3_2_WeldClawHorizontalAxis_AxisSpeed" address="D20588" DataType="Float"/>
+			<Type name="Welder_Channel4_1_PickCurrentCollectorTransfer_AxisSpeed" address="D20590" DataType="Float"/>
+			<Type name="Welder_Channel4_1_CCDRotaryAxis_AxisSpeed" address="D20592" DataType="Float"/>
+			<Type name="Welder_Channel4_1_CCDTransferAxis_AxisSpeed" address="D20594" DataType="Float"/>
+			<Type name="Welder_Channel4_1_FlipAxis_AxisSpeed" address="D20596" DataType="Float"/>
+			<Type name="Welder_Channel4_1_FlipTransferMover_AxisSpeed" address="D20598" DataType="Float"/>
+			<Type name="Welder_Channel4_1_WeldClawHorizontalAxis_AxisSpeed" address="D20600" DataType="Float"/>
+			<Type name="Welder_Welding4_HorizontalAxis_AxisSpeed" address="D20602" DataType="Float"/>
+			<Type name="Welder_Welding4_LateralAxis_AxisSpeed" address="D20604" DataType="Float"/>
+			<Type name="Welder_Channel4_2_PickCurrentCollectorTransfer_AxisSpeed" address="D20606" DataType="Float"/>
+			<Type name="Welder_Channel4_2_CCDRotaryAxis_AxisSpeed" address="D20608" DataType="Float"/>
+			<Type name="Welder_Channel4_2_CCDTransferAxis_AxisSpeed" address="D20610" DataType="Float"/>
+			<Type name="Welder_Channel4_2_FlipAxis_AxisSpeed" address="D20612" DataType="Float"/>
+			<Type name="Welder_Channel4_2_FlipTransferMover_AxisSpeed" address="D20614" DataType="Float"/>
+			<Type name="Welder_Channel4_2_WeldClawHorizontalAxis_AxisSpeed" address="D20616" DataType="Float"/>
+			<Type name="CurrentCollector_ReturnBeltAxis_AxisSpeed" address="D20618" DataType="Float"/>
+			<Type name="Tray_LiftUpAxis_Torque" address="D20620" DataType="Float"/>
+			<Type name="Tray_MidTransferAxis_Torque" address="D20622" DataType="Float"/>
+			<Type name="Tray_LiftDownAxis_Torque" address="D20624" DataType="Float"/>
+			<Type name="PickCurrentCollector_VerticalAxis_Torque" address="D20626" DataType="Float"/>
+			<Type name="PickCurrentCollector_HorizontalAxis_Torque" address="D20628" DataType="Float"/>
+			<Type name="CurrentCollector_MidTransferAxis_Torque" address="D20630" DataType="Float"/>
+			<Type name="Maglev_LoadCurrentCollector_VerticalAxis_Torque" address="D20632" DataType="Float"/>
+			<Type name="Maglev_LoadCurrentCollector_HorizontalAxis_Torque" address="D20634" DataType="Float"/>
+			<Type name="Tray_LiftUpAxis_AxisSpeed" address="D20636" DataType="Float"/>
+			<Type name="Tray_MidTransferAxis_AxisSpeed" address="D20638" DataType="Float"/>
+			<Type name="Tray_LiftDownAxis_AxisSpeed" address="D20640" DataType="Float"/>
+			<Type name="PickCurrentCollector_VerticalAxis_AxisSpeed" address="D20642" DataType="Float"/>
+			<Type name="PickCurrentCollector_HorizontalAxis_AxisSpeed" address="D20644" DataType="Float"/>
+			<Type name="CurrentCollector_MidTransferAxis_AxisSpeed" address="D20646" DataType="Float"/>
+			<Type name="Maglev_LoadCurrentCollector_VerticalAxis_AxisSpeed" address="D20648" DataType="Float"/>
+			<Type name="Maglev_LoadCurrentCollector_HorizontalAxis_AxisSpeed" address="D20650" DataType="Float"/>
+
+		</CollectionGroup>
+		<!--//气缸-->
+		<CollectionGroup name="Cylinder" StartAddress="D20800" length="300" DataType="Float">
+			<Type name="LoadingTransfer_TravelTime1" address="D20800" DataType="Float"/>
+			<Type name="LoadingTransfer_TravelTime2" address="D20802" DataType="Float"/>
+			<Type name="LoadingTransfer_TravelTime3" address="D20804" DataType="Float"/>
+			<Type name="LoadingTransfer_TravelTime4" address="D20806" DataType="Float"/>
+			<Type name="LoadingTransfer_TravelTime5" address="D20808" DataType="Float"/>
+			<Type name="LoadingTransfer_TravelTime6" address="D20810" DataType="Float"/>
+			<Type name="LoadingTransfer_TravelTime7" address="D20812" DataType="Float"/>
+			<Type name="LoadingTransfer_TravelTime8" address="D20814" DataType="Float"/>
+			<Type name="LoadingTransfer_TravelTime9" address="D20816" DataType="Float"/>
+			<Type name="LoadingTransfer_TravelTime10" address="D20818" DataType="Float"/>
+			<Type name="LoadingTransfer_TravelTime11" address="D20820" DataType="Float"/>
+			<Type name="LoadingTransfer_TravelTime12" address="D20822" DataType="Float"/>
+			<Type name="LoadingTransfer_TravelTime13" address="D20824" DataType="Float"/>
+			<Type name="LoadingTransfer_TravelTime14" address="D20826" DataType="Float"/>
+			<Type name="LoadingTransfer_TravelTime15" address="D20828" DataType="Float"/>
+			<Type name="LoadingTransfer_TravelTime16" address="D20830" DataType="Float"/>
+			<Type name="LoadingTransfer_TravelTime17" address="D20832" DataType="Float"/>
+			<Type name="LoadingTransfer_TravelTime18" address="D20834" DataType="Float"/>
+			<Type name="LoadingTransfer_TravelTime19" address="D20836" DataType="Float"/>
+			<Type name="LoadingTransfer_TravelTime20" address="D20838" DataType="Float"/>
+			<Type name="LoadingTransfer_TravelTime21" address="D20840" DataType="Float"/>
+			<Type name="LoadingTransfer_TravelTime22" address="D20842" DataType="Float"/>
+			<Type name="LoadingTransfer_TravelTime23" address="D20844" DataType="Float"/>
+			<Type name="LoadingTransfer_TravelTime24" address="D20846" DataType="Float"/>
+			<Type name="LoadingTransfer_TravelTime25" address="D20848" DataType="Float"/>
+			<Type name="LoadingTransfer_TravelTime26" address="D20850" DataType="Float"/>
+			<Type name="LoadingTransfer_TravelTime27" address="D20852" DataType="Float"/>
+			<Type name="LoadingTransfer_TravelTime28" address="D20854" DataType="Float"/>
+			<Type name="LoadingTransfer_TravelTime29" address="D20856" DataType="Float"/>
+			<Type name="LoadingTransfer_TravelTime30" address="D20858" DataType="Float"/>
+			<Type name="LoadingTransfer_TravelTime31" address="D20860" DataType="Float"/>
+			<Type name="LoadingTransfer_TravelTime32" address="D20862" DataType="Float"/>
+			<Type name="LoadingTransfer_TravelTime33" address="D20864" DataType="Float"/>
+			<Type name="LoadingTransfer_TravelTime34" address="D20866" DataType="Float"/>
+			<Type name="LoadingTransfer_TravelTime35" address="D20868" DataType="Float"/>
+			<Type name="LoadingTransfer_TravelTime36" address="D20870" DataType="Float"/>
+			<Type name="LoadingTransfer_TravelTime37" address="D20872" DataType="Float"/>
+			<Type name="LoadingTransfer_TravelTime38" address="D20874" DataType="Float"/>
+			<Type name="LoadingTransfer_TravelTime39" address="D20876" DataType="Float"/>
+			<Type name="LoadingTransfer_TravelTime40" address="D20878" DataType="Float"/>
+			<Type name="LoadingTransfer_TravelTime41" address="D20880" DataType="Float"/>
+			<Type name="LoadingTransfer_TravelTime42" address="D20882" DataType="Float"/>
+			<Type name="Overturn_TravelTime1" address="D20884" DataType="Float"/>
+			<Type name="Overturn_TravelTime2" address="D20886" DataType="Float"/>
+			<Type name="Backflow_TravelTime1" address="D20888" DataType="Float"/>
+			<Type name="Backflow_TravelTime2" address="D20890" DataType="Float"/>
+			<Type name="Backflow_TravelTime3" address="D20892" DataType="Float"/>
+			<Type name="Backflow_TravelTime4" address="D20894" DataType="Float"/>
+			<Type name="Welding1_TravelTime1" address="D20896" DataType="Float"/>
+			<Type name="Welding2_TravelTime1" address="D20898" DataType="Float"/>
+			<Type name="Welding3_TravelTime1" address="D20900" DataType="Float"/>
+			<Type name="Welding4_TravelTime1" address="D20902" DataType="Float"/>
+			<Type name="Welding5_TravelTime1" address="D20904" DataType="Float"/>
+			<Type name="Welding6_TravelTime1" address="D20906" DataType="Float"/>
+			<Type name="Cutting1_TravelTime1" address="D20908" DataType="Float"/>
+			<Type name="Cutting1_TravelTime2" address="D20910" DataType="Float"/>
+			<Type name="Cutting2_TravelTime1" address="D20912" DataType="Float"/>
+			<Type name="Cutting2_TravelTime2" address="D20914" DataType="Float"/>
+			<Type name="Welding7_TravelTime1" address="D20916" DataType="Float"/>
+			<Type name="Welding8_TravelTime1" address="D20918" DataType="Float"/>
+			<Type name="Welding9_TravelTime1" address="D20920" DataType="Float"/>
+			<Type name="Welding10_TravelTime1" address="D20922" DataType="Float"/>
+			<Type name="Welding11_TravelTime1" address="D20924" DataType="Float"/>
+			<Type name="Welding12_TravelTime1" address="D20926" DataType="Float"/>
+			<Type name="Cutting3_TravelTime1" address="D20928" DataType="Float"/>
+			<Type name="Cutting3_TravelTime2" address="D20930" DataType="Float"/>
+			<Type name="Cutting4_TravelTime1" address="D20932" DataType="Float"/>
+			<Type name="Cutting4_TravelTime2" address="D20934" DataType="Float"/>
+			<Type name="Excision_TravelTime1" address="D20936" DataType="Float"/>
+			<Type name="Excision_TravelTime2" address="D20938" DataType="Float"/>
+			<Type name="Excision_TravelTime3" address="D20940" DataType="Float"/>
+			<Type name="Excision_TravelTime4" address="D20942" DataType="Float"/>
+			<Type name="Excision_TravelTime5" address="D20944" DataType="Float"/>
+			<Type name="Pairing_TravelTime1" address="D20946" DataType="Float"/>
+			<Type name="Pairing_TravelTime2" address="D20948" DataType="Float"/>
+			<Type name="Pairing_TravelTime3" address="D20950" DataType="Float"/>
+			<Type name="UnloadingTransfer_TravelTime1" address="D20952" DataType="Float"/>
+			<Type name="UnloadingTransfer_TravelTime2" address="D20954" DataType="Float"/>
+			<Type name="UnloadingTransfer_TravelTime3" address="D20956" DataType="Float"/>
+			<Type name="UnloadingTransfer_TravelTime4" address="D20958" DataType="Float"/>
+			<Type name="UnloadingTransfer_TravelTime5" address="D20960" DataType="Float"/>
+			<Type name="UnloadingTransfer_TravelTime6" address="D20962" DataType="Float"/>
+			<Type name="UnloadingTransfer_TravelTime7" address="D20964" DataType="Float"/>
+			<Type name="UnloadingTransfer_TravelTime8" address="D20966" DataType="Float"/>
+			<Type name="UnloadingTransfer_TravelTime9" address="D20968" DataType="Float"/>
+			<Type name="UnloadingTransfer_TravelTime10" address="D20970" DataType="Float"/>
+			<Type name="UnloadingTransfer_TravelTime11" address="D20972" DataType="Float"/>
+		</CollectionGroup>
+	</Device>
+
+	<!--//952-7 滚槽机-->
+	<Device name="412BEM01" isEnable="True">
+		<!-- 自动使用全局主题配置，{deviceId}会替换为412BEM01 -->
+		<!-- 如需为此设备单独配置主题，可在此添加MqttTopicMappings节点 -->
+		
+		<!--//易损件-->
+		<CollectionGroup name="WearableParts" StartAddress="D25000" length="300" DataType="Int">
+			<!-- 滚槽转盘滚刀1-6 -->
+			<Type name="GroovingTurntableCutter1_UsageCount" address="D25000" DataType="Int"/>
+			<Type name="GroovingTurntableCutter1_WarningCount" address="D25002" DataType="Int"/>
+			<Type name="GroovingTurntableCutter1_TheoreticalCount" address="D25004" DataType="Int"/>
+			<Type name="GroovingTurntableCutter2_UsageCount" address="D25006" DataType="Int"/>
+			<Type name="GroovingTurntableCutter2_WarningCount" address="D25008" DataType="Int"/>
+			<Type name="GroovingTurntableCutter2_TheoreticalCount" address="D25010" DataType="Int"/>
+			<Type name="GroovingTurntableCutter3_UsageCount" address="D25012" DataType="Int"/>
+			<Type name="GroovingTurntableCutter3_WarningCount" address="D25014" DataType="Int"/>
+			<Type name="GroovingTurntableCutter3_TheoreticalCount" address="D25016" DataType="Int"/>
+			<Type name="GroovingTurntableCutter4_UsageCount" address="D25018" DataType="Int"/>
+			<Type name="GroovingTurntableCutter4_WarningCount" address="D25020" DataType="Int"/>
+			<Type name="GroovingTurntableCutter4_TheoreticalCount" address="D25022" DataType="Int"/>
+			<Type name="GroovingTurntableCutter5_UsageCount" address="D25024" DataType="Int"/>
+			<Type name="GroovingTurntableCutter5_WarningCount" address="D25026" DataType="Int"/>
+			<Type name="GroovingTurntableCutter5_TheoreticalCount" address="D25028" DataType="Int"/>
+			<Type name="GroovingTurntableCutter6_UsageCount" address="D25030" DataType="Int"/>
+			<Type name="GroovingTurntableCutter6_WarningCount" address="D25032" DataType="Int"/>
+			<Type name="GroovingTurntableCutter6_TheoreticalCount" address="D25034" DataType="Int"/>
+
+			<!-- 缩口三爪1-6 -->
+			<Type name="ReducingThreeJaw1_UsageCount" address="D25036" DataType="Int"/>
+			<Type name="ReducingThreeJaw1_WarningCount" address="D25038" DataType="Int"/>
+			<Type name="ReducingThreeJaw1_TheoreticalCount" address="D25040" DataType="Int"/>
+			<Type name="ReducingThreeJaw2_UsageCount" address="D25042" DataType="Int"/>
+			<Type name="ReducingThreeJaw2_WarningCount" address="D25044" DataType="Int"/>
+			<Type name="ReducingThreeJaw2_TheoreticalCount" address="D25046" DataType="Int"/>
+			<Type name="ReducingThreeJaw3_UsageCount" address="D25048" DataType="Int"/>
+			<Type name="ReducingThreeJaw3_WarningCount" address="D25050" DataType="Int"/>
+			<Type name="ReducingThreeJaw3_TheoreticalCount" address="D25052" DataType="Int"/>
+			<Type name="ReducingThreeJaw4_UsageCount" address="D25054" DataType="Int"/>
+			<Type name="ReducingThreeJaw4_WarningCount" address="D25056" DataType="Int"/>
+			<Type name="ReducingThreeJaw4_TheoreticalCount" address="D25058" DataType="Int"/>
+			<Type name="ReducingThreeJaw5_UsageCount" address="D25060" DataType="Int"/>
+			<Type name="ReducingThreeJaw5_WarningCount" address="D25062" DataType="Int"/>
+			<Type name="ReducingThreeJaw5_TheoreticalCount" address="D25064" DataType="Int"/>
+			<Type name="ReducingThreeJaw6_UsageCount" address="D25066" DataType="Int"/>
+			<Type name="ReducingThreeJaw6_WarningCount" address="D25068" DataType="Int"/>
+			<Type name="ReducingThreeJaw6_TheoreticalCount" address="D25070" DataType="Int"/>
+
+			<!-- 滚槽套筒1-6 -->
+			<Type name="GroovingSleeve1_UsageCount" address="D25072" DataType="Int"/>
+			<Type name="GroovingSleeve1_WarningCount" address="D25074" DataType="Int"/>
+			<Type name="GroovingSleeve1_TheoreticalCount" address="D25076" DataType="Int"/>
+			<Type name="GroovingSleeve2_UsageCount" address="D25078" DataType="Int"/>
+			<Type name="GroovingSleeve2_WarningCount" address="D25080" DataType="Int"/>
+			<Type name="GroovingSleeve2_TheoreticalCount" address="D25082" DataType="Int"/>
+			<Type name="GroovingSleeve3_UsageCount" address="D25084" DataType="Int"/>
+			<Type name="GroovingSleeve3_WarningCount" address="D25086" DataType="Int"/>
+			<Type name="GroovingSleeve3_TheoreticalCount" address="D25088" DataType="Int"/>
+			<Type name="GroovingSleeve4_UsageCount" address="D25090" DataType="Int"/>
+			<Type name="GroovingSleeve4_WarningCount" address="D25092" DataType="Int"/>
+			<Type name="GroovingSleeve4_TheoreticalCount" address="D25094" DataType="Int"/>
+			<Type name="GroovingSleeve5_UsageCount" address="D25096" DataType="Int"/>
+			<Type name="GroovingSleeve5_WarningCount" address="D25098" DataType="Int"/>
+			<Type name="GroovingSleeve5_TheoreticalCount" address="D25100" DataType="Int"/>
+			<Type name="GroovingSleeve6_UsageCount" address="D25102" DataType="Int"/>
+			<Type name="GroovingSleeve6_WarningCount" address="D25104" DataType="Int"/>
+			<Type name="GroovingSleeve6_TheoreticalCount" address="D25106" DataType="Int"/>
+
+			<!-- 滚槽压头1-6 -->
+			<Type name="GroovingPressureHead1_UsageCount" address="D25108" DataType="Int"/>
+			<Type name="GroovingPressureHead1_WarningCount" address="D25110" DataType="Int"/>
+			<Type name="GroovingPressureHead1_TheoreticalCount" address="D25112" DataType="Int"/>
+			<Type name="GroovingPressureHead2_UsageCount" address="D25114" DataType="Int"/>
+			<Type name="GroovingPressureHead2_WarningCount" address="D25116" DataType="Int"/>
+			<Type name="GroovingPressureHead2_TheoreticalCount" address="D25118" DataType="Int"/>
+			<Type name="GroovingPressureHead3_UsageCount" address="D25120" DataType="Int"/>
+			<Type name="GroovingPressureHead3_WarningCount" address="D25122" DataType="Int"/>
+			<Type name="GroovingPressureHead3_TheoreticalCount" address="D25124" DataType="Int"/>
+			<Type name="GroovingPressureHead4_UsageCount" address="D25126" DataType="Int"/>
+			<Type name="GroovingPressureHead4_WarningCount" address="D25128" DataType="Int"/>
+			<Type name="GroovingPressureHead4_TheoreticalCount" address="D25130" DataType="Int"/>
+			<Type name="GroovingPressureHead5_UsageCount" address="D25132" DataType="Int"/>
+			<Type name="GroovingPressureHead5_WarningCount" address="D25134" DataType="Int"/>
+			<Type name="GroovingPressureHead5_TheoreticalCount" address="D25136" DataType="Int"/>
+			<Type name="GroovingPressureHead6_UsageCount" address="D25138" DataType="Int"/>
+			<Type name="GroovingPressureHead6_WarningCount" address="D25140" DataType="Int"/>
+			<Type name="GroovingPressureHead6_TheoreticalCount" address="D25142" DataType="Int"/>
+
+			<!-- 缩口模具1-6 -->
+			<Type name="ReducingMold1_UsageCount" address="D25144" DataType="Int"/>
+			<Type name="ReducingMold1_WarningCount" address="D25146" DataType="Int"/>
+			<Type name="ReducingMold1_TheoreticalCount" address="D25148" DataType="Int"/>
+			<Type name="ReducingMold2_UsageCount" address="D25150" DataType="Int"/>
+			<Type name="ReducingMold2_WarningCount" address="D25152" DataType="Int"/>
+			<Type name="ReducingMold2_TheoreticalCount" address="D25154" DataType="Int"/>
+			<Type name="ReducingMold3_UsageCount" address="D25156" DataType="Int"/>
+			<Type name="ReducingMold3_WarningCount" address="D25158" DataType="Int"/>
+			<Type name="ReducingMold3_TheoreticalCount" address="D25160" DataType="Int"/>
+			<Type name="ReducingMold4_UsageCount" address="D25162" DataType="Int"/>
+			<Type name="ReducingMold4_WarningCount" address="D25164" DataType="Int"/>
+			<Type name="ReducingMold4_TheoreticalCount" address="D25166" DataType="Int"/>
+			<Type name="ReducingMold5_UsageCount" address="D25168" DataType="Int"/>
+			<Type name="ReducingMold5_WarningCount" address="D25170" DataType="Int"/>
+			<Type name="ReducingMold5_TheoreticalCount" address="D25172" DataType="Int"/>
+			<Type name="ReducingMold6_UsageCount" address="D25174" DataType="Int"/>
+			<Type name="ReducingMold6_WarningCount" address="D25176" DataType="Int"/>
+			<Type name="ReducingMold6_TheoreticalCount" address="D25178" DataType="Int"/>
+
+			<!-- 滚槽压杆1-6 -->
+			<Type name="GroovingPressureRod1_UsageCount" address="D25180" DataType="Int"/>
+			<Type name="GroovingPressureRod1_WarningCount" address="D25182" DataType="Int"/>
+			<Type name="GroovingPressureRod1_TheoreticalCount" address="D25184" DataType="Int"/>
+			<Type name="GroovingPressureRod2_UsageCount" address="D25186" DataType="Int"/>
+			<Type name="GroovingPressureRod2_WarningCount" address="D25188" DataType="Int"/>
+			<Type name="GroovingPressureRod2_TheoreticalCount" address="D25190" DataType="Int"/>
+			<Type name="GroovingPressureRod3_UsageCount" address="D25192" DataType="Int"/>
+			<Type name="GroovingPressureRod3_WarningCount" address="D25194" DataType="Int"/>
+			<Type name="GroovingPressureRod3_TheoreticalCount" address="D25196" DataType="Int"/>
+			<Type name="GroovingPressureRod4_UsageCount" address="D25198" DataType="Int"/>
+			<Type name="GroovingPressureRod4_WarningCount" address="D25200" DataType="Int"/>
+			<Type name="GroovingPressureRod4_TheoreticalCount" address="D25202" DataType="Int"/>
+			<Type name="GroovingPressureRod5_UsageCount" address="D25204" DataType="Int"/>
+			<Type name="GroovingPressureRod5_WarningCount" address="D25206" DataType="Int"/>
+			<Type name="GroovingPressureRod5_TheoreticalCount" address="D25208" DataType="Int"/>
+			<Type name="GroovingPressureRod6_UsageCount" address="D25210" DataType="Int"/>
+			<Type name="GroovingPressureRod6_WarningCount" address="D25212" DataType="Int"/>
+			<Type name="GroovingPressureRod6_TheoreticalCount" address="D25214" DataType="Int"/>
+		</CollectionGroup>
+	</Device>
+
+</Configuration>

@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Configuration>
+  <!-- 采集类型配置 -->
+  <AcquisitionTypes>
+    <!-- PPM生产性能数据 -->
+    <AcquisitionType 
+      name="PPM" 
+      mqttTopic="EVE/60J/EQP/NEW_PPM/601UPW01" 
+      isRobot="false" 
+      isEnabled="true" 
+      processType="PPM" 
+      priority="1" 
+      requiresSubscription="true" />
+    
+    <!-- 轴扭矩数据 -->
+    <AcquisitionType 
+      name="Axis" 
+      mqttTopic="eve/60J/EQP/601UPW01" 
+      isRobot="false" 
+      isEnabled="true" 
+      processType="Float" 
+      priority="2" 
+      requiresSubscription="true" />
+    
+    <!-- 气缸数据 -->
+    <AcquisitionType 
+      name="Cylinder" 
+      mqttTopic="eve/60J/EQP/601UPW01" 
+      isRobot="false" 
+      isEnabled="true" 
+      processType="Float" 
+      priority="3" 
+      requiresSubscription="false" />
+    
+    <!-- 装载机械臂 -->
+    <AcquisitionType 
+      name="LoadingRobotic" 
+      mqttTopic="" 
+      isRobot="true" 
+      isEnabled="true" 
+      processType="Robot" 
+      robotTopicPrefix="EVE/60J/ROBOT/" 
+      priority="4" 
+      requiresSubscription="false" />
+    
+    <!-- 装载传输机械臂 -->
+    <AcquisitionType 
+      name="LoadingTransferRobotic" 
+      mqttTopic="" 
+      isRobot="true" 
+      isEnabled="true" 
+      processType="Robot" 
+      robotTopicPrefix="EVE/60J/ROBOT/" 
+      priority="5" 
+      requiresSubscription="false" />
+    
+    <!-- 卸载传输机械臂 -->
+    <AcquisitionType 
+      name="DischargeTransferRobotic" 
+      mqttTopic="" 
+      isRobot="true" 
+      isEnabled="true" 
+      processType="Robot" 
+      robotTopicPrefix="EVE/60J/ROBOT/" 
+      priority="6" 
+      requiresSubscription="false" />
+    
+    <!-- 卸载机械臂 -->
+    <AcquisitionType 
+      name="DischargeRobotic" 
+      mqttTopic="" 
+      isRobot="true" 
+      isEnabled="true" 
+      processType="Robot" 
+      robotTopicPrefix="EVE/60J/ROBOT/" 
+      priority="7" 
+      requiresSubscription="false" />
+    
+    <!-- 示例：新增采集类型，无需修改代码 -->
+    <AcquisitionType 
+      name="NewSensorType" 
+      mqttTopic="EVE/60J/EQP/NEW_SENSOR/601UPW01" 
+      isRobot="false" 
+      isEnabled="false" 
+      processType="Float" 
+      priority="8" 
+      requiresSubscription="true" />
+  </AcquisitionTypes>
+
+  <!-- 设备配置 -->
+  <Device name="601UPW01" isEnable="True">
+    
+    <!-- PPM采集组 -->
+    <CollectionGroup name="PPM" StartAddress="D24500" length="50" DataType="Short">
+      <Type name="PPM" address="D24500" DataType="Short" />
+      <Type name="TotalTime" address="D24501" DataType="Float" />
+      <!-- 时间组件 -->
+      <Type name="PPM_Hour" address="D24502" DataType="Short" />
+      <Type name="PPM_Min" address="D24503" DataType="Short" />
+      <Type name="PPM_Sec" address="D24504" DataType="Short" />
+      <Type name="PPM_MSec" address="D24505" DataType="Short" />
+    </CollectionGroup>
+
+    <!-- 轴扭矩采集组 -->
+    <CollectionGroup name="Axis" StartAddress="D25000" length="100" DataType="Float">
+      <Type name="S_MagLev" address="D25000" DataType="Float" />
+      <Type name="S_MagLev_Hour" address="D25002" DataType="Short" />
+      <Type name="S_MagLev_Min" address="D25003" DataType="Short" />
+      <Type name="S_MagLev_Sec" address="D25004" DataType="Short" />
+      <Type name="S_MagLev_MSec" address="D25005" DataType="Short" />
+      <!-- 更多轴数据... -->
+    </CollectionGroup>
+
+    <!-- 气缸采集组 -->
+    <CollectionGroup name="Cylinder" StartAddress="D26000" length="50" DataType="Float">
+      <Type name="Cylinder1_Pressure" address="D26000" DataType="Float" />
+      <Type name="Cylinder1_Hour" address="D26002" DataType="Short" />
+      <Type name="Cylinder1_Min" address="D26003" DataType="Short" />
+      <Type name="Cylinder1_Sec" address="D26004" DataType="Short" />
+      <Type name="Cylinder1_MSec" address="D26005" DataType="Short" />
+      <!-- 更多气缸数据... -->
+    </CollectionGroup>
+
+    <!-- 装载机械臂采集组 -->
+    <CollectionGroup name="LoadingRobotic" RobotName="J01" StartAddress="D27000" length="100" DataType="Short">
+      <Type name="LoadingRobotic_Robot1_Status" address="D27000" DataType="Short" />
+      <!-- A1工位 -->
+      <Type name="LoadingRobotic_A1_Status" address="D27001" DataType="Short" />
+      <Type name="LoadingRobotic_A1_Hour" address="D27002" DataType="Short" />
+      <Type name="LoadingRobotic_A1_Min" address="D27003" DataType="Short" />
+      <Type name="LoadingRobotic_A1_Sec" address="D27004" DataType="Short" />
+      <Type name="LoadingRobotic_A1_MSec" address="D27005" DataType="Short" />
+      <!-- 更多工位... -->
+    </CollectionGroup>
+
+    <!-- 新增传感器类型示例 -->
+    <CollectionGroup name="NewSensorType" StartAddress="D30000" length="20" DataType="Float">
+      <Type name="Temperature" address="D30000" DataType="Float" />
+      <Type name="Humidity" address="D30002" DataType="Float" />
+      <!-- 时间戳 -->
+      <Type name="Temperature_Hour" address="D30004" DataType="Short" />
+      <Type name="Temperature_Min" address="D30005" DataType="Short" />
+      <Type name="Temperature_Sec" address="D30006" DataType="Short" />
+      <Type name="Temperature_MSec" address="D30007" DataType="Short" />
+    </CollectionGroup>
+
+  </Device>
+</Configuration>

@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Configuration>
+	<!--//Device name=设备编号，isEnable 是否启用 -->
+	
+	<!--//测试设备：嵌套CollectionGroup示例-->
+	<Device name="TEST_DEVICE" isEnable="False">
+		<!--//参数上传（第四客户端）-->
+		<!--
+		说明：
+		1. ParameterUpload客户端会读取 RealTimeValues子组 + 设定值组（Parameter的直接Type节点），合并上传到 EVE/60J/EQP/{设备ID}
+		2. ParameterDown客户端只处理设定值组（Parameter的直接Type节点），用于接收 CPSET/SVDOWN/{设备ID} 下发的参数并写入PLC
+		3. RealTimeValues子组是只读的，不允许通过参数下发写入
+		-->
+		<CollectionGroup name="Parameter" StartAddress="D28000" length="178">
+			<!-- 实时值读取组 - 从D27044开始（只读，用于ParameterUpload上传） -->
+			<CollectionGroup name="RealTimeValues" StartAddress="D27044" length="200">
+				<!-- 芯包测厚压力实时值 -->
+				<Type name="Station1_CoreThickPress" address="D27044" DataType="Float"/>
+				<Type name="Station2_CoreThickPress" address="D27046" DataType="Float"/>
+				<Type name="Station3_CoreThickPress" address="D27048" DataType="Float"/>
+				<Type name="Station4_CoreThickPress" address="D27050" DataType="Float"/>
+
+				<!-- 焊头使用寿命实时值 -->
+				<Type name="Station1_HeadLife" address="D27052" DataType="Float"/>
+				<Type name="Station2_HeadLife" address="D27054" DataType="Float"/>
+				<Type name="Station3_HeadLife" address="D27056" DataType="Float"/>
+				<Type name="Station4_HeadLife" address="D27058" DataType="Float"/>
+				<Type name="Station5_HeadLife" address="D27060" DataType="Float"/>
+				<Type name="Station6_HeadLife" address="D27062" DataType="Float"/>
+				<Type name="Station7_HeadLife" address="D27064" DataType="Float"/>
+				<Type name="Station8_HeadLife" address="D27066" DataType="Float"/>
+				<Type name="Station9_HeadLife" address="D27068" DataType="Float"/>
+				<Type name="Station10_HeadLife" address="D27070" DataType="Float"/>
+				<Type name="Station11_HeadLife" address="D27072" DataType="Float"/>
+				<Type name="Station12_HeadLife" address="D27074" DataType="Float"/>
+
+				<!-- 焊座使用寿命实时值 -->
+				<Type name="Station1_BaseLife" address="D27076" DataType="Float"/>
+				<Type name="Station2_BaseLife" address="D27078" DataType="Float"/>
+				<Type name="Station3_BaseLife" address="D27080" DataType="Float"/>
+				<Type name="Station4_BaseLife" address="D27082" DataType="Float"/>
+				<Type name="Station5_BaseLife" address="D27084" DataType="Float"/>
+				<Type name="Station6_BaseLife" address="D27086" DataType="Float"/>
+				<Type name="Station7_BaseLife" address="D27088" DataType="Float"/>
+				<Type name="Station8_BaseLife" address="D27090" DataType="Float"/>
+				<Type name="Station9_BaseLife" address="D27092" DataType="Float"/>
+				<Type name="Station10_BaseLife" address="D27094" DataType="Float"/>
+				<Type name="Station11_BaseLife" address="D27096" DataType="Float"/>
+				<Type name="Station12_BaseLife" address="D27098" DataType="Float"/>
+			</CollectionGroup>
+
+			<!-- 设定值参数组 - 从D28000开始（可读写，用于ParameterUpload上传和ParameterDown下发） -->
+			<!-- Station1-4 芯包测厚压力参数 -->
+			<Type name="Station1_CoreThickPressSV" address="D28000" DataType="Float"/>
+			<Type name="Station1_CoreThickPressSV_Min" address="D28002" DataType="Float"/>
+			<Type name="Station1_CoreThickPressSV_Max" address="D28004" DataType="Float"/>
+
+			<Type name="Station2_CoreThickPressSV" address="D28006" DataType="Float"/>
+			<Type name="Station2_CoreThickPressSV_Min" address="D28008" DataType="Float"/>
+			<Type name="Station2_CoreThickPressSV_Max" address="D28010" DataType="Float"/>
+
+			<Type name="Station3_CoreThickPressSV" address="D28012" DataType="Float"/>
+			<Type name="Station3_CoreThickPressSV_Min" address="D28014" DataType="Float"/>
+			<Type name="Station3_CoreThickPressSV_Max" address="D28016" DataType="Float"/>
+
+			<Type name="Station4_CoreThickPressSV" address="D28018" DataType="Float"/>
+			<Type name="Station4_CoreThickPressSV_Min" address="D28020" DataType="Float"/>
+			<Type name="Station4_CoreThickPressSV_Max" address="D28022" DataType="Float"/>
+
+			<!-- Station1-12 焊头使用寿命参数 -->
+			<Type name="Station1_HeadLifeSV" address="D28024" DataType="Float"/>
+			<Type name="Station1_HeadLifeSV_Min" address="D28026" DataType="Float"/>
+			<Type name="Station1_HeadLifeSV_Max" address="D28028" DataType="Float"/>
+
+			<Type name="Station2_HeadLifeSV" address="D28030" DataType="Float"/>
+			<Type name="Station2_HeadLifeSV_Min" address="D28032" DataType="Float"/>
+			<Type name="Station2_HeadLifeSV_Max" address="D28034" DataType="Float"/>
+
+			<Type name="Station3_HeadLifeSV" address="D28036" DataType="Float"/>
+			<Type name="Station3_HeadLifeSV_Min" address="D28038" DataType="Float"/>
+			<Type name="Station3_HeadLifeSV_Max" address="D28040" DataType="Float"/>
+
+			<Type name="Station4_HeadLifeSV" address="D28042" DataType="Float"/>
+			<Type name="Station4_HeadLifeSV_Min" address="D28044" DataType="Float"/>
+			<Type name="Station4_HeadLifeSV_Max" address="D28046" DataType="Float"/>
+
+			<Type name="Station5_HeadLifeSV" address="D28048" DataType="Float"/>
+			<Type name="Station5_HeadLifeSV_Min" address="D28050" DataType="Float"/>
+			<Type name="Station5_HeadLifeSV_Max" address="D28052" DataType="Float"/>
+
+			<Type name="Station6_HeadLifeSV" address="D28054" DataType="Float"/>
+			<Type name="Station6_HeadLifeSV_Min" address="D28056" DataType="Float"/>
+			<Type name="Station6_HeadLifeSV_Max" address="D28058" DataType="Float"/>
+
+			<Type name="Station7_HeadLifeSV" address="D28060" DataType="Float"/>
+			<Type name="Station7_HeadLifeSV_Min" address="D28062" DataType="Float"/>
+			<Type name="Station7_HeadLifeSV_Max" address="D28064" DataType="Float"/>
+
+			<Type name="Station8_HeadLifeSV" address="D28066" DataType="Float"/>
+			<Type name="Station8_HeadLifeSV_Min" address="D28068" DataType="Float"/>
+			<Type name="Station8_HeadLifeSV_Max" address="D28070" DataType="Float"/>
+
+			<Type name="Station9_HeadLifeSV" address="D28072" DataType="Float"/>
+			<Type name="Station9_HeadLifeSV_Min" address="D28074" DataType="Float"/>
+			<Type name="Station9_HeadLifeSV_Max" address="D28076" DataType="Float"/>
+
+			<Type name="Station10_HeadLifeSV" address="D28078" DataType="Float"/>
+			<Type name="Station10_HeadLifeSV_Min" address="D28080" DataType="Float"/>
+			<Type name="Station10_HeadLifeSV_Max" address="D28082" DataType="Float"/>
+
+			<Type name="Station11_HeadLifeSV" address="D28084" DataType="Float"/>
+			<Type name="Station11_HeadLifeSV_Min" address="D28086" DataType="Float"/>
+			<Type name="Station11_HeadLifeSV_Max" address="D28088" DataType="Float"/>
+
+			<Type name="Station12_HeadLifeSV" address="D28090" DataType="Float"/>
+			<Type name="Station12_HeadLifeSV_Min" address="D28092" DataType="Float"/>
+			<Type name="Station12_HeadLifeSV_Max" address="D28094" DataType="Float"/>
+
+			<!-- Station1-12 焊座使用寿命参数 -->
+			<Type name="Station1_BaseLifeSV" address="D28096" DataType="Float"/>
+			<Type name="Station1_BaseLifeSV_Min" address="D28098" DataType="Float"/>
+			<Type name="Station1_BaseLifeSV_Max" address="D28100" DataType="Float"/>
+
+			<Type name="Station2_BaseLifeSV" address="D28102" DataType="Float"/>
+			<Type name="Station2_BaseLifeSV_Min" address="D28104" DataType="Float"/>
+			<Type name="Station2_BaseLifeSV_Max" address="D28106" DataType="Float"/>
+
+			<Type name="Station3_BaseLifeSV" address="D28108" DataType="Float"/>
+			<Type name="Station3_BaseLifeSV_Min" address="D28110" DataType="Float"/>
+			<Type name="Station3_BaseLifeSV_Max" address="D28112" DataType="Float"/>
+
+			<Type name="Station4_BaseLifeSV" address="D28114" DataType="Float"/>
+			<Type name="Station4_BaseLifeSV_Min" address="D28116" DataType="Float"/>
+			<Type name="Station4_BaseLifeSV_Max" address="D28118" DataType="Float"/>
+
+			<Type name="Station5_BaseLifeSV" address="D28120" DataType="Float"/>
+			<Type name="Station5_BaseLifeSV_Min" address="D28122" DataType="Float"/>
+			<Type name="Station5_BaseLifeSV_Max" address="D28124" DataType="Float"/>
+
+			<Type name="Station6_BaseLifeSV" address="D28126" DataType="Float"/>
+			<Type name="Station6_BaseLifeSV_Min" address="D28128" DataType="Float"/>
+			<Type name="Station6_BaseLifeSV_Max" address="D28130" DataType="Float"/>
+
+			<Type name="Station7_BaseLifeSV" address="D28132" DataType="Float"/>
+			<Type name="Station7_BaseLifeSV_Min" address="D28134" DataType="Float"/>
+			<Type name="Station7_BaseLifeSV_Max" address="D28136" DataType="Float"/>
+
+			<Type name="Station8_BaseLifeSV" address="D28138" DataType="Float"/>
+			<Type name="Station8_BaseLifeSV_Min" address="D28140" DataType="Float"/>
+			<Type name="Station8_BaseLifeSV_Max" address="D28142" DataType="Float"/>
+
+			<Type name="Station9_BaseLifeSV" address="D28144" DataType="Float"/>
+			<Type name="Station9_BaseLifeSV_Min" address="D28146" DataType="Float"/>
+			<Type name="Station9_BaseLifeSV_Max" address="D28148" DataType="Float"/>
+
+			<Type name="Station10_BaseLifeSV" address="D28150" DataType="Float"/>
+			<Type name="Station10_BaseLifeSV_Min" address="D28152" DataType="Float"/>
+			<Type name="Station10_BaseLifeSV_Max" address="D28154" DataType="Float"/>
+
+			<Type name="Station11_BaseLifeSV" address="D28156" DataType="Float"/>
+			<Type name="Station11_BaseLifeSV_Min" address="D28158" DataType="Float"/>
+			<Type name="Station11_BaseLifeSV_Max" address="D28160" DataType="Float"/>
+
+			<Type name="Station12_BaseLifeSV" address="D28162" DataType="Float"/>
+			<Type name="Station12_BaseLifeSV_Min" address="D28164" DataType="Float"/>
+			<Type name="Station12_BaseLifeSV_Max" address="D28166" DataType="Float"/>
+
+			<!-- 预留地址说明 -->
+			<!-- 下一个可用实时值地址从D27100开始 -->
+			<!-- 下一个可用设定值地址从D28168开始 -->
+			<!-- 后续参数建议按+2地址间隔连续分配 -->
+		</CollectionGroup>
+		
+		<!--//轴参数-->
+		<CollectionGroup name="Axis" StartAddress="D20098" length="1">
+			<Type name="Equipment_Status" address="D20098" DataType="Float"/>
+		</CollectionGroup>
+	</Device>
+</Configuration>
+
